@@ -544,8 +544,8 @@ from .models import PaymentMethod
 
 from .serializers import PaymentMethodSerializer
 
-stripe.api_key = 'sk_test_51RWaIuGhFHAXWRwh7exLnq2kijn9VvBh5VOPJwlMPEYQyREj59dyTDMIXBFw8phkaAaI48ByitrwAXD0F7logMiC008LbBchYn'  # Use your secret key
-
+import os
+stripe.api_key = os.environ.get("STRIPE_SECRET_KEY")
 class PaymentMethodViewSet(viewsets.ModelViewSet):
     queryset = PaymentMethod.objects.all()
     serializer_class = PaymentMethodSerializer
