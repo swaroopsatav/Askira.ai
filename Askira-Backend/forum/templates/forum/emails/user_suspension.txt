@@ -1,0 +1,24 @@
+Dear {{ user.username }},
+
+This is a notification regarding your account on {{ site_name }}.
+
+Your account has been temporarily suspended until {{ suspension.end_date|date:"F j, Y, g:i a" }}.
+
+Reason for suspension:
+{{ suspension.reason }}
+
+{% if details %}
+Additional details:
+{{ details }}
+{% endif %}
+
+During this suspension period, you will not be able to post new threads or replies on the forum. You can still access and read existing content.
+
+This action was taken in accordance with our community guidelines. Repeated violations after your suspension ends may result in a permanent ban from the forum.
+
+If you believe this suspension was made in error, please contact our support team.
+
+Thank you for your understanding.
+
+Regards,
+The {{ site_name }} Moderation Team

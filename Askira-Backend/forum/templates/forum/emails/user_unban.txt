@@ -1,0 +1,17 @@
+Dear {{ user.username }},
+
+Good news! Your account on {{ site_name }} has been unbanned.
+
+{% if reason %}
+Reason for unban:
+{{ reason }}
+{% endif %}
+
+You can now fully access the forum and all its features again. Please remember to follow our community guidelines to ensure a positive experience for all users.
+
+If you have any questions, please contact our support team.
+
+Welcome back!
+
+Regards,
+The {{ site_name }} Moderation Team

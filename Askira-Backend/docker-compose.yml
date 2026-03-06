@@ -1,0 +1,88 @@
+version: '3.8'
+
+services:
+  # Django web application
+  web:
+    build: .
+    command: >
+      bash -c "python Askira/manage.py runserver 0.0.0.0:8000"
+    volumes:
+      - .:/app
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    environment:
+      - DEBUG=True
+      - DB_ENGINE=django.db.backends.mysql
+      - DB_NAME=askira_dev
+      - DB_USER=askira_user
+      - DB_PASSWORD=askira_password
+      - DB_HOST=db
+      - DB_PORT=3306
+      - DJANGO_SECRET_KEY=dev-only-key-do-not-use-in-production
+      - FRONTEND_URL=http://localhost:5173
+      - SITE_NAME=Askira
+    networks:
+      - askira-network
+
+  # MySQL database
+  db:
+    image: mysql:8.0
+    volumes:
+      - mysql_data:/var/lib/mysql
+    environment:
+      - MYSQL_DATABASE=askira_dev
+      - MYSQL_USER=askira_user
+      - MYSQL_PASSWORD=askira_password
+      - MYSQL_ROOT_PASSWORD=root_password
+    ports:
+      - "3306:3306"
+    networks:
+      - askira-network
+    command: --default-authentication-plugin=mysql_native_password --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+
+  # Frontend application (React)
+  frontend:
+    build:
+      context: ./Askira/Askira-Frontend
+      dockerfile: Dockerfile.dev
+    volumes:
+      - ./Askira/Askira-Frontend:/app
+      - /app/node_modules
+    ports:
+      - "5173:5173"
+    environment:
+      - NODE_ENV=development
+      - VITE_API_URL=http://localhost:8000/api/v1
+    networks:
+      - askira-network
+    depends_on:
+      - web
+
+  # Redis for caching and session storage (optional)
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - askira-network
+
+  # MailHog for email testing (optional)
+  mailhog:
+    image: mailhog/mailhog
+    ports:
+      - "1025:1025"  # SMTP server
+      - "8025:8025"  # Web UI
+    networks:
+      - askira-network
+
+volumes:
+  mysql_data:
+  redis_data:
+
+networks:
+  askira-network:
+    driver: bridge

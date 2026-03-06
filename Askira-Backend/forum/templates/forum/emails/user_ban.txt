@@ -1,0 +1,28 @@
+Dear {{ user.username }},
+
+This is a notification regarding your account on {{ site_name }}.
+
+{% if ban.end_date %}
+Your account has been temporarily banned until {{ ban.end_date|date:"F j, Y, g:i a" }}.
+{% else %}
+Your account has been permanently banned from the forum.
+{% endif %}
+
+Reason for ban:
+{{ ban.reason }}
+
+{% if details %}
+Additional details:
+{{ details }}
+{% endif %}
+
+During this ban period, you will not be able to access the forum or any of its features.
+
+This action was taken in accordance with our community guidelines due to serious or repeated violations of our terms of service.
+
+{% if ban.end_date %}
+If you believe this ban was made in error, please contact our support team.
+{% endif %}
+
+Regards,
+The {{ site_name }} Moderation Team

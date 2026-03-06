@@ -1,0 +1,91 @@
+/* AvatarIcon.css - Animations and styling for avatar icons */
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #e1f5fe;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+  transition: transform 0.3s ease;
+}
+
+.avatar svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* User avatar animations */
+.avatar.user:hover {
+  transform: scale(1.1);
+}
+
+.user-avatar .user-head,
+.user-avatar .user-body {
+  transition: fill 0.3s ease;
+}
+
+.avatar.user:hover .user-head,
+.avatar.user:hover .user-body {
+  fill: #64B5F6;
+}
+
+/* AI avatar animations */
+.avatar.ai {
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.avatar.ai:hover {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.avatar.animated.ai {
+  animation: gentle-bounce 3s infinite ease-in-out;
+}
+
+.ai-face {
+  transition: fill 0.3s ease;
+}
+
+.avatar.ai:hover .ai-face {
+  fill: #42A5F5;
+}
+
+/* Eye animations */
+.ai-eye {
+  transition: transform 0.2s ease, r 0.1s ease;
+}
+
+.ai-eye.blinking {
+  transform: scaleY(0.1);
+}
+
+.avatar.ai:hover .ai-eye {
+  transform: scale(1.1);
+}
+
+/* Mouth animations */
+.ai-mouth {
+  transition: d 0.3s ease, stroke-width 0.3s ease;
+}
+
+.avatar.ai:hover .ai-mouth {
+  stroke-width: 2;
+}
+
+/* Animations */
+@keyframes gentle-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+/* Responsive design for mobile */
+@media (max-width: 768px) {
+  .avatar {
+    width: 36px;
+    height: 36px;
+  }
+}

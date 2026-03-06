@@ -1,0 +1,31 @@
+// This file contains Bootstrap variable overrides and custom styles
+// All Bootstrap imports are now in global.scss
+
+// Custom variables
+$primary: #5e35b1;
+$secondary: #f50057;
+
+// Theme colors map
+$theme-colors: (
+  "primary": $primary,
+  "secondary": $secondary
+);
+
+// Custom utilities
+@mixin custom-utility {
+  // Add your custom utility mixins here
+}
+
+// Override Bootstrap components
+.btn {
+  text-transform: none; // Disable uppercase text in buttons
+  font-weight: 500;
+  
+  &-primary {
+    box-shadow: 0 2px 4px rgba($primary, 0.2);
+    
+    &:hover {
+      box-shadow: 0 4px 8px rgba($primary, 0.3);
+    }
+  }
+}

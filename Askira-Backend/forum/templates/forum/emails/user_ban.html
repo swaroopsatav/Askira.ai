@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Account Ban</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .ban-header {
+            background-color: #cc0000;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .ban-info {
+            background-color: #f9f9f9;
+            border-left: 4px solid #cc0000;
+            padding: 10px 15px;
+            margin-bottom: 20px;
+        }
+        .ban-reason {
+            background-color: #f9f9f9;
+            border-left: 4px solid #cc0000;
+            padding: 10px 15px;
+            margin-bottom: 20px;
+        }
+        .ban-details {
+            background-color: #f9f9f9;
+            border-left: 4px solid #ddd;
+            padding: 10px 15px;
+            margin-bottom: 20px;
+        }
+        .footer {
+            font-size: 12px;
+            color: #777;
+            margin-top: 30px;
+            padding-top: 10px;
+            border-top: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+    <div class="ban-header">
+        {% if ban.end_date %}
+        <h2>Account Temporarily Banned</h2>
+        {% else %}
+        <h2>Account Permanently Banned</h2>
+        {% endif %}
+    </div>
+    
+    <p>Dear {{ user.username }},</p>
+    
+    <p>This is a notification regarding your account on {{ site_name }}.</p>
+    
+    {% if ban.end_date %}
+    <div class="ban-info">
+        <p><strong>Your account has been temporarily banned until:</strong></p>
+        <p>{{ ban.end_date|date:"F j, Y, g:i a" }}</p>
+    </div>
+    {% else %}
+    <div class="ban-info">
+        <p><strong>Your account has been permanently banned from the forum.</strong></p>
+    </div>
+    {% endif %}
+    
+    <div class="ban-reason">
+        <p><strong>Reason for ban:</strong></p>
+        <p>{{ ban.reason }}</p>
+    </div>
+    
+    {% if details %}
+    <div class="ban-details">
+        <p><strong>Additional details:</strong></p>
+        <p>{{ details }}</p>
+    </div>
+    {% endif %}
+    
+    <p>During this ban period, you will not be able to access the forum or any of its features.</p>
+    
+    <p>This action was taken in accordance with our community guidelines due to serious or repeated violations of our terms of service.</p>
+    
+    {% if ban.end_date %}
+    <p>If you believe this ban was made in error, please contact our support team.</p>
+    {% endif %}
+    
+    <p>Regards,<br>
+    The {{ site_name }} Moderation Team</p>
+    
+    <div class="footer">
+        <p>This is an automated message. Please do not reply directly to this email.</p>
+    </div>
+</body>
+</html>

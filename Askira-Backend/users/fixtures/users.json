@@ -1,0 +1,66 @@
+[
+  {
+    "model": "users.user",
+    "pk": 1,
+    "fields": {
+      "username": "admin",
+      "email": "admin@example.com",
+      "password": "pbkdf2_sha256$600000$5FmAEweMptVCpnZmvJGFQz$+vRSZVQu8GdkUAIGjXGGO6DSm+atvx/ItZntZHMfQMw=",
+      "first_name": "Admin",
+      "last_name": "User",
+      "is_active": true,
+      "is_staff": true,
+      "is_superuser": true,
+      "date_joined": "2025-01-01T00:00:00Z",
+      "last_login": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "users.user",
+    "pk": 2,
+    "fields": {
+      "username": "staff",
+      "email": "staff@example.com",
+      "password": "pbkdf2_sha256$600000$5FmAEweMptVCpnZmvJGFQz$+vRSZVQu8GdkUAIGjXGGO6DSm+atvx/ItZntZHMfQMw=",
+      "first_name": "Staff",
+      "last_name": "User",
+      "is_active": true,
+      "is_staff": true,
+      "is_superuser": false,
+      "date_joined": "2025-01-01T00:00:00Z",
+      "last_login": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "users.user",
+    "pk": 3,
+    "fields": {
+      "username": "active",
+      "email": "active@example.com",
+      "password": "pbkdf2_sha256$600000$5FmAEweMptVCpnZmvJGFQz$+vRSZVQu8GdkUAIGjXGGO6DSm+atvx/ItZntZHMfQMw=",
+      "first_name": "Active",
+      "last_name": "User",
+      "is_active": true,
+      "is_staff": false,
+      "is_superuser": false,
+      "date_joined": "2025-01-01T00:00:00Z",
+      "last_login": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "users.user",
+    "pk": 4,
+    "fields": {
+      "username": "inactive",
+      "email": "inactive@example.com",
+      "password": "pbkdf2_sha256$600000$5FmAEweMptVCpnZmvJGFQz$+vRSZVQu8GdkUAIGjXGGO6DSm+atvx/ItZntZHMfQMw=",
+      "first_name": "Inactive",
+      "last_name": "User",
+      "is_active": false,
+      "is_staff": false,
+      "is_superuser": false,
+      "date_joined": "2025-01-01T00:00:00Z",
+      "last_login": "2025-01-01T00:00:00Z"
+    }
+  }
+]

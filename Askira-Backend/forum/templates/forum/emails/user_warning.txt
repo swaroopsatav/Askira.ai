@@ -1,0 +1,20 @@
+Dear {{ user.username }},
+
+This is a notification regarding your activity on {{ site_name }}.
+
+You have received a {{ warning.get_level_display }} for the following reason:
+{{ warning.reason }}
+
+{% if warning.details %}
+Additional details:
+{{ warning.details }}
+{% endif %}
+
+Please review our community guidelines to ensure your future contributions align with our standards. Repeated violations may result in temporary suspension or permanent ban from the forum.
+
+If you have any questions about this warning, please contact our support team.
+
+Thank you for your understanding.
+
+Regards,
+The {{ site_name }} Moderation Team

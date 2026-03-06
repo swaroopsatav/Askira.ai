@@ -1,0 +1,21 @@
+.loading-indicator {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 30px;
+}
+
+.loading-indicator span {
+  font-size: 24px;
+  animation: blink 1.5s infinite;
+  margin: 0 2px;
+}
+
+@keyframes blink {
+  0%, 100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+}

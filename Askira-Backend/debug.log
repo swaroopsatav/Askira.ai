@@ -1,0 +1,427 @@
+INFO 2025-07-04 04:53:48,206 autoreload 13456 136910898396032 Watching for file changes with StatReloader
+INFO 2025-07-04 04:53:48,206 autoreload 13456 136910898396032 Watching for file changes with StatReloader
+INFO 2025-07-04 04:54:19,124 autoreload 13781 132797483031424 Watching for file changes with StatReloader
+INFO 2025-07-04 04:54:19,124 autoreload 13781 132797483031424 Watching for file changes with StatReloader
+ERROR 2025-07-04 04:54:25,995 log 13781 132797188536000 Internal Server Error: /api/v1/admin-api/auth/login/
+Traceback (most recent call last):
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/rest_framework/throttling.py", line 92, in get_rate
+    return self.THROTTLE_RATES[self.scope]
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 'anon'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/rest_framework/views.py", line 509, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/rest_framework/views.py", line 469, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/rest_framework/views.py", line 480, in raise_uncaught_exception
+    raise exc
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/rest_framework/views.py", line 497, in dispatch
+    self.initial(request, *args, **kwargs)
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/rest_framework/views.py", line 416, in initial
+    self.check_throttles(request)
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/rest_framework/views.py", line 358, in check_throttles
+    for throttle in self.get_throttles():
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/rest_framework/views.py", line 284, in get_throttles
+    return [throttle() for throttle in self.throttle_classes]
+            ^^^^^^^^^^
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/rest_framework/throttling.py", line 70, in __init__
+    self.rate = self.get_rate()
+                ^^^^^^^^^^^^^^^
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/rest_framework/throttling.py", line 95, in get_rate
+    raise ImproperlyConfigured(msg)
+django.core.exceptions.ImproperlyConfigured: No default throttle rate set for 'anon' scope
+ERROR 2025-07-04 04:54:25,998 basehttp 13781 132797188536000 "POST /api/v1/admin-api/auth/login/ HTTP/1.1" 500 149723
+ERROR 2025-07-04 04:54:25,998 basehttp 13781 132797188536000 "POST /api/v1/admin-api/auth/login/ HTTP/1.1" 500 149723
+INFO 2025-07-04 04:54:55,069 autoreload 13781 132797483031424 /home/aspl-81/PycharmProjects/Askira.ai/Askira-Backend/Askira/settings/base.py changed, reloading.
+INFO 2025-07-04 04:54:55,069 autoreload 13781 132797483031424 /home/aspl-81/PycharmProjects/Askira.ai/Askira-Backend/Askira/settings/base.py changed, reloading.
+INFO 2025-07-04 04:54:57,656 autoreload 14049 138195193777024 Watching for file changes with StatReloader
+INFO 2025-07-04 04:54:57,656 autoreload 14049 138195193777024 Watching for file changes with StatReloader
+INFO 2025-07-04 04:55:05,251 autoreload 14049 138195193777024 /home/aspl-81/PycharmProjects/Askira.ai/Askira-Backend/admin/views.py changed, reloading.
+INFO 2025-07-04 04:55:05,251 autoreload 14049 138195193777024 /home/aspl-81/PycharmProjects/Askira.ai/Askira-Backend/admin/views.py changed, reloading.
+INFO 2025-07-04 04:55:08,312 autoreload 14095 125287135226752 Watching for file changes with StatReloader
+INFO 2025-07-04 04:55:08,312 autoreload 14095 125287135226752 Watching for file changes with StatReloader
+INFO 2025-07-04 04:57:03,079 autoreload 14409 130749883018112 Watching for file changes with StatReloader
+INFO 2025-07-04 04:57:03,079 autoreload 14409 130749883018112 Watching for file changes with StatReloader
+ERROR 2025-07-04 04:57:28,109 log 14409 130749589092032 Internal Server Error: /api/v1/admin-api/auth/login/
+Traceback (most recent call last):
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/rest_framework/views.py", line 509, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/rest_framework/views.py", line 469, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/rest_framework/views.py", line 480, in raise_uncaught_exception
+    raise exc
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/rest_framework/views.py", line 497, in dispatch
+    self.initial(request, *args, **kwargs)
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/rest_framework/views.py", line 416, in initial
+    self.check_throttles(request)
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/rest_framework/views.py", line 358, in check_throttles
+    for throttle in self.get_throttles():
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/rest_framework/views.py", line 284, in get_throttles
+    return [throttle() for throttle in self.throttle_classes]
+            ^^^^^^^^^^
+TypeError: 'str' object is not callable
+ERROR 2025-07-04 04:57:28,117 basehttp 14409 130749589092032 "POST /api/v1/admin-api/auth/login/ HTTP/1.1" 500 137291
+ERROR 2025-07-04 04:57:28,117 basehttp 14409 130749589092032 "POST /api/v1/admin-api/auth/login/ HTTP/1.1" 500 137291
+INFO 2025-07-04 04:57:51,068 autoreload 14409 130749883018112 /home/aspl-81/PycharmProjects/Askira.ai/Askira-Backend/admin/views.py changed, reloading.
+INFO 2025-07-04 04:57:51,068 autoreload 14409 130749883018112 /home/aspl-81/PycharmProjects/Askira.ai/Askira-Backend/admin/views.py changed, reloading.
+INFO 2025-07-04 04:57:54,146 autoreload 14606 132784411872128 Watching for file changes with StatReloader
+INFO 2025-07-04 04:57:54,146 autoreload 14606 132784411872128 Watching for file changes with StatReloader
+INFO 2025-07-04 04:58:23,157 autoreload 14606 132784411872128 /home/aspl-81/PycharmProjects/Askira.ai/Askira-Backend/admin/views.py changed, reloading.
+INFO 2025-07-04 04:58:23,157 autoreload 14606 132784411872128 /home/aspl-81/PycharmProjects/Askira.ai/Askira-Backend/admin/views.py changed, reloading.
+INFO 2025-07-04 04:58:26,419 autoreload 14661 138956060109696 Watching for file changes with StatReloader
+INFO 2025-07-04 04:58:26,419 autoreload 14661 138956060109696 Watching for file changes with StatReloader
+INFO 2025-07-04 04:58:53,026 autoreload 15000 123364753492864 Watching for file changes with StatReloader
+INFO 2025-07-04 04:58:53,026 autoreload 15000 123364753492864 Watching for file changes with StatReloader
+INFO 2025-07-04 04:59:15,362 autoreload 15000 123364753492864 /home/aspl-81/PycharmProjects/Askira.ai/Askira-Backend/admin/views.py changed, reloading.
+INFO 2025-07-04 04:59:15,362 autoreload 15000 123364753492864 /home/aspl-81/PycharmProjects/Askira.ai/Askira-Backend/admin/views.py changed, reloading.
+INFO 2025-07-04 04:59:18,436 autoreload 15127 130490614397824 Watching for file changes with StatReloader
+INFO 2025-07-04 04:59:18,436 autoreload 15127 130490614397824 Watching for file changes with StatReloader
+INFO 2025-07-04 04:59:55,792 autoreload 15415 124792470211456 Watching for file changes with StatReloader
+INFO 2025-07-04 04:59:55,792 autoreload 15415 124792470211456 Watching for file changes with StatReloader
+INFO 2025-07-04 05:00:12,867 autoreload 15415 124792470211456 /home/aspl-81/PycharmProjects/Askira.ai/Askira-Backend/admin/views.py changed, reloading.
+INFO 2025-07-04 05:00:12,867 autoreload 15415 124792470211456 /home/aspl-81/PycharmProjects/Askira.ai/Askira-Backend/admin/views.py changed, reloading.
+INFO 2025-07-04 05:00:16,141 autoreload 15545 131408527448960 Watching for file changes with StatReloader
+INFO 2025-07-04 05:00:16,141 autoreload 15545 131408527448960 Watching for file changes with StatReloader
+INFO 2025-07-04 05:00:34,842 autoreload 15830 136028500261760 Watching for file changes with StatReloader
+INFO 2025-07-04 05:00:34,842 autoreload 15830 136028500261760 Watching for file changes with StatReloader
+INFO 2025-07-04 05:01:05,578 autoreload 15830 136028500261760 /home/aspl-81/PycharmProjects/Askira.ai/Askira-Backend/admin/views.py changed, reloading.
+INFO 2025-07-04 05:01:05,578 autoreload 15830 136028500261760 /home/aspl-81/PycharmProjects/Askira.ai/Askira-Backend/admin/views.py changed, reloading.
+INFO 2025-07-04 05:01:08,388 autoreload 15954 124038868765568 Watching for file changes with StatReloader
+INFO 2025-07-04 05:01:08,388 autoreload 15954 124038868765568 Watching for file changes with StatReloader
+INFO 2025-07-04 05:01:34,552 autoreload 16250 135586881850240 Watching for file changes with StatReloader
+INFO 2025-07-04 05:01:34,552 autoreload 16250 135586881850240 Watching for file changes with StatReloader
+INFO 2025-07-04 05:02:15,825 autoreload 16337 126785755683712 Watching for file changes with StatReloader
+INFO 2025-07-04 05:02:15,825 autoreload 16337 126785755683712 Watching for file changes with StatReloader
+INFO 2025-07-04 05:02:37,912 autoreload 16250 135586881850240 /home/aspl-81/PycharmProjects/Askira.ai/Askira-Backend/admin/views.py changed, reloading.
+INFO 2025-07-04 05:02:37,912 autoreload 16250 135586881850240 /home/aspl-81/PycharmProjects/Askira.ai/Askira-Backend/admin/views.py changed, reloading.
+INFO 2025-07-04 05:02:38,363 autoreload 16337 126785755683712 /home/aspl-81/PycharmProjects/Askira.ai/Askira-Backend/admin/views.py changed, reloading.
+INFO 2025-07-04 05:02:38,363 autoreload 16337 126785755683712 /home/aspl-81/PycharmProjects/Askira.ai/Askira-Backend/admin/views.py changed, reloading.
+INFO 2025-07-04 05:02:41,523 autoreload 16352 129475315923840 Watching for file changes with StatReloader
+INFO 2025-07-04 05:02:41,523 autoreload 16352 129475315923840 Watching for file changes with StatReloader
+INFO 2025-07-04 05:02:42,350 autoreload 16353 140606534654848 Watching for file changes with StatReloader
+INFO 2025-07-04 05:02:42,350 autoreload 16353 140606534654848 Watching for file changes with StatReloader
+INFO 2025-07-04 05:03:14,449 autoreload 16352 129475315923840 /home/aspl-81/PycharmProjects/Askira.ai/Askira-Backend/admin/views.py changed, reloading.
+INFO 2025-07-04 05:03:14,449 autoreload 16352 129475315923840 /home/aspl-81/PycharmProjects/Askira.ai/Askira-Backend/admin/views.py changed, reloading.
+INFO 2025-07-04 05:03:15,334 autoreload 16353 140606534654848 /home/aspl-81/PycharmProjects/Askira.ai/Askira-Backend/admin/views.py changed, reloading.
+INFO 2025-07-04 05:03:15,334 autoreload 16353 140606534654848 /home/aspl-81/PycharmProjects/Askira.ai/Askira-Backend/admin/views.py changed, reloading.
+INFO 2025-07-04 05:03:20,657 autoreload 16495 132375909821312 Watching for file changes with StatReloader
+INFO 2025-07-04 05:03:20,657 autoreload 16495 132375909821312 Watching for file changes with StatReloader
+INFO 2025-07-04 05:03:22,038 autoreload 16506 130359195843456 Watching for file changes with StatReloader
+INFO 2025-07-04 05:03:22,038 autoreload 16506 130359195843456 Watching for file changes with StatReloader
+INFO 2025-07-04 05:04:24,331 autoreload 16897 126570294303616 Watching for file changes with StatReloader
+INFO 2025-07-04 05:04:24,331 autoreload 16897 126570294303616 Watching for file changes with StatReloader
+ERROR 2025-07-04 05:04:30,389 log 16897 126569999759040 Internal Server Error: /api/v1/admin-api/auth/login/
+Traceback (most recent call last):
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/rest_framework/throttling.py", line 92, in get_rate
+    return self.THROTTLE_RATES[self.scope]
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 'anon'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/rest_framework/views.py", line 509, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/rest_framework/views.py", line 469, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/rest_framework/views.py", line 480, in raise_uncaught_exception
+    raise exc
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/rest_framework/views.py", line 497, in dispatch
+    self.initial(request, *args, **kwargs)
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/rest_framework/views.py", line 416, in initial
+    self.check_throttles(request)
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/rest_framework/views.py", line 358, in check_throttles
+    for throttle in self.get_throttles():
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/rest_framework/views.py", line 284, in get_throttles
+    return [throttle() for throttle in self.throttle_classes]
+            ^^^^^^^^^^
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/rest_framework/throttling.py", line 70, in __init__
+    self.rate = self.get_rate()
+                ^^^^^^^^^^^^^^^
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/rest_framework/throttling.py", line 95, in get_rate
+    raise ImproperlyConfigured(msg)
+django.core.exceptions.ImproperlyConfigured: No default throttle rate set for 'anon' scope
+ERROR 2025-07-04 05:04:30,391 basehttp 16897 126569999759040 "POST /api/v1/admin-api/auth/login/ HTTP/1.1" 500 149723
+ERROR 2025-07-04 05:04:30,391 basehttp 16897 126569999759040 "POST /api/v1/admin-api/auth/login/ HTTP/1.1" 500 149723
+INFO 2025-07-04 05:05:05,086 autoreload 16897 126570294303616 /home/aspl-81/PycharmProjects/Askira.ai/Askira-Backend/Askira/settings/base.py changed, reloading.
+INFO 2025-07-04 05:05:05,086 autoreload 16897 126570294303616 /home/aspl-81/PycharmProjects/Askira.ai/Askira-Backend/Askira/settings/base.py changed, reloading.
+INFO 2025-07-04 05:05:07,765 autoreload 17068 136883236912000 Watching for file changes with StatReloader
+INFO 2025-07-04 05:05:07,765 autoreload 17068 136883236912000 Watching for file changes with StatReloader
+INFO 2025-07-04 05:05:51,855 autoreload 17395 131806690392960 Watching for file changes with StatReloader
+INFO 2025-07-04 05:05:51,855 autoreload 17395 131806690392960 Watching for file changes with StatReloader
+ERROR 2025-07-04 05:06:03,388 log 17395 131806397462208 Internal Server Error: /api/v1/admin-api/auth/login/
+Traceback (most recent call last):
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/rest_framework/throttling.py", line 92, in get_rate
+    return self.THROTTLE_RATES[self.scope]
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 'anon'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/rest_framework/views.py", line 509, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/rest_framework/views.py", line 469, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/rest_framework/views.py", line 480, in raise_uncaught_exception
+    raise exc
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/rest_framework/views.py", line 497, in dispatch
+    self.initial(request, *args, **kwargs)
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/rest_framework/views.py", line 416, in initial
+    self.check_throttles(request)
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/rest_framework/views.py", line 358, in check_throttles
+    for throttle in self.get_throttles():
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/rest_framework/views.py", line 284, in get_throttles
+    return [throttle() for throttle in self.throttle_classes]
+            ^^^^^^^^^^
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/rest_framework/throttling.py", line 70, in __init__
+    self.rate = self.get_rate()
+                ^^^^^^^^^^^^^^^
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/rest_framework/throttling.py", line 95, in get_rate
+    raise ImproperlyConfigured(msg)
+django.core.exceptions.ImproperlyConfigured: No default throttle rate set for 'anon' scope
+ERROR 2025-07-04 05:06:03,391 basehttp 17395 131806397462208 "POST /api/v1/admin-api/auth/login/ HTTP/1.1" 500 149723
+ERROR 2025-07-04 05:06:03,391 basehttp 17395 131806397462208 "POST /api/v1/admin-api/auth/login/ HTTP/1.1" 500 149723
+INFO 2025-07-04 05:06:40,488 autoreload 17395 131806690392960 /home/aspl-81/PycharmProjects/Askira.ai/Askira-Backend/admin/views.py changed, reloading.
+INFO 2025-07-04 05:06:40,488 autoreload 17395 131806690392960 /home/aspl-81/PycharmProjects/Askira.ai/Askira-Backend/admin/views.py changed, reloading.
+INFO 2025-07-04 05:06:43,654 autoreload 17583 137724155116416 Watching for file changes with StatReloader
+INFO 2025-07-04 05:06:43,654 autoreload 17583 137724155116416 Watching for file changes with StatReloader
+INFO 2025-07-04 05:07:13,866 autoreload 17890 123363583421312 Watching for file changes with StatReloader
+INFO 2025-07-04 05:07:13,866 autoreload 17890 123363583421312 Watching for file changes with StatReloader
+ERROR 2025-07-04 05:07:24,649 log 17890 123363287627456 Internal Server Error: /api/v1/admin-api/auth/login/
+Traceback (most recent call last):
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/rest_framework/throttling.py", line 92, in get_rate
+    return self.THROTTLE_RATES[self.scope]
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 'admin'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/rest_framework/views.py", line 509, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/rest_framework/views.py", line 469, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/rest_framework/views.py", line 480, in raise_uncaught_exception
+    raise exc
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/rest_framework/views.py", line 497, in dispatch
+    self.initial(request, *args, **kwargs)
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/rest_framework/views.py", line 416, in initial
+    self.check_throttles(request)
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/rest_framework/views.py", line 358, in check_throttles
+    for throttle in self.get_throttles():
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/rest_framework/views.py", line 284, in get_throttles
+    return [throttle() for throttle in self.throttle_classes]
+            ^^^^^^^^^^
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/rest_framework/throttling.py", line 70, in __init__
+    self.rate = self.get_rate()
+                ^^^^^^^^^^^^^^^
+  File "/home/aspl-81/.pyenv/versions/3.12.3/lib/python3.12/site-packages/rest_framework/throttling.py", line 95, in get_rate
+    raise ImproperlyConfigured(msg)
+django.core.exceptions.ImproperlyConfigured: No default throttle rate set for 'admin' scope
+ERROR 2025-07-04 05:07:24,652 basehttp 17890 123363287627456 "POST /api/v1/admin-api/auth/login/ HTTP/1.1" 500 149697
+ERROR 2025-07-04 05:07:24,652 basehttp 17890 123363287627456 "POST /api/v1/admin-api/auth/login/ HTTP/1.1" 500 149697
+INFO 2025-07-04 05:07:49,230 autoreload 17890 123363583421312 /home/aspl-81/PycharmProjects/Askira.ai/Askira-Backend/admin/views.py changed, reloading.
+INFO 2025-07-04 05:07:49,230 autoreload 17890 123363583421312 /home/aspl-81/PycharmProjects/Askira.ai/Askira-Backend/admin/views.py changed, reloading.
+INFO 2025-07-04 05:07:52,327 autoreload 18048 130886128638848 Watching for file changes with StatReloader
+INFO 2025-07-04 05:07:52,327 autoreload 18048 130886128638848 Watching for file changes with StatReloader
+INFO 2025-07-04 05:08:18,128 autoreload 18354 139100608469888 Watching for file changes with StatReloader
+INFO 2025-07-04 05:08:18,128 autoreload 18354 139100608469888 Watching for file changes with StatReloader
+INFO 2025-07-04 05:08:25,094 views 18354 139100314138304 Admin login attempt - Request data: {'username': 'Swaroop', 'password': 'Satav1234'}
+DEBUG 2025-07-04 05:08:25,094 views 18354 139100314138304 Attempting to authenticate user: Swaroop
+DEBUG 2025-07-04 05:08:25,233 views 18354 139100314138304 Authentication result: Swaroop
+DEBUG 2025-07-04 05:08:25,233 views 18354 139100314138304 User Swaroop - is_admin: True, is_staff: True, is_superuser: True
+DEBUG 2025-07-04 05:08:25,233 views 18354 139100314138304 Generating tokens for user: Swaroop
+INFO 2025-07-04 05:08:25,359 views 18354 139100314138304 Admin user logged in successfully: Swaroop (ID: 2)
+DEBUG 2025-07-04 05:08:25,360 views 18354 139100314138304 Login successful for user: Swaroop
+INFO 2025-07-04 05:08:25,366 basehttp 18354 139100314138304 "POST /api/v1/admin-api/auth/login/ HTTP/1.1" 200 881
+INFO 2025-07-04 05:08:25,366 basehttp 18354 139100314138304 "POST /api/v1/admin-api/auth/login/ HTTP/1.1" 200 881
+INFO 2025-07-04 05:09:33,042 autoreload 18677 136167573339008 Watching for file changes with StatReloader
+INFO 2025-07-04 05:09:33,042 autoreload 18677 136167573339008 Watching for file changes with StatReloader
+INFO 2025-07-04 05:10:35,591 basehttp 18677 136167270901440 "OPTIONS /api/v1/core/metrics HTTP/1.1" 200 0
+INFO 2025-07-04 05:10:35,591 basehttp 18677 136167270901440 "OPTIONS /api/v1/core/metrics HTTP/1.1" 200 0
+INFO 2025-07-04 05:10:35,605 monitoring 18677 136167279294144 Received metrics data: {'name': 'SLOW_RESOURCE', 'value': 2162, 'url': 'http://localhost:5173/', 'initiatorType': 'link', 'rating': 'poor', 'userAgent': 'Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:139.0) Gecko/20100101 Firefox/139.0', 'timestamp': 1751605835587, 'sessionId': '1751605835587-hkg2fdafwg7', 'screenSize': {'width': 1366, 'height': 768}, 'viewportSize': {'width': 1310, 'height': 621}, 'devicePixelRatio': 1, 'connectionType': 'unknown', 'language': 'en-US', 'platform': 'Linux x86_64'}
+INFO 2025-07-04 05:10:35,610 basehttp 18677 136167279294144 "POST /api/v1/core/metrics HTTP/1.1" 200 49
+INFO 2025-07-04 05:10:35,610 basehttp 18677 136167279294144 "POST /api/v1/core/metrics HTTP/1.1" 200 49
+WARNING 2025-07-04 05:10:35,638 log 18677 136167279294144 Forbidden: /api/v1/progress/active-challenges/
+WARNING 2025-07-04 05:10:35,639 basehttp 18677 136167279294144 "GET /api/v1/progress/active-challenges/ HTTP/1.1" 403 58
+WARNING 2025-07-04 05:10:35,639 basehttp 18677 136167279294144 "GET /api/v1/progress/active-challenges/ HTTP/1.1" 403 58
+WARNING 2025-07-04 05:10:35,642 log 18677 136167262508736 Forbidden: /api/v1/progress/study-report/
+WARNING 2025-07-04 05:10:35,645 basehttp 18677 136167262508736 "GET /api/v1/progress/study-report/ HTTP/1.1" 403 58
+WARNING 2025-07-04 05:10:35,645 basehttp 18677 136167262508736 "GET /api/v1/progress/study-report/ HTTP/1.1" 403 58
+WARNING 2025-07-04 05:10:35,657 log 18677 136167262508736 Forbidden: /api/v1/progress/active-challenges/
+WARNING 2025-07-04 05:10:35,659 basehttp 18677 136167262508736 "GET /api/v1/progress/active-challenges/ HTTP/1.1" 403 58
+WARNING 2025-07-04 05:10:35,659 basehttp 18677 136167262508736 "GET /api/v1/progress/active-challenges/ HTTP/1.1" 403 58
+WARNING 2025-07-04 05:10:35,664 log 18677 136167254116032 Forbidden: /api/v1/progress/study-report/
+WARNING 2025-07-04 05:10:35,668 basehttp 18677 136167254116032 "GET /api/v1/progress/study-report/ HTTP/1.1" 403 58
+WARNING 2025-07-04 05:10:35,668 basehttp 18677 136167254116032 "GET /api/v1/progress/study-report/ HTTP/1.1" 403 58
+INFO 2025-07-04 05:11:09,219 basehttp 18677 136167270901440 "OPTIONS /api/v1/admin-api/login/ HTTP/1.1" 200 0
+INFO 2025-07-04 05:11:09,219 basehttp 18677 136167270901440 "OPTIONS /api/v1/admin-api/login/ HTTP/1.1" 200 0
+WARNING 2025-07-04 05:11:09,315 log 18677 136167254116032 Not Found: /api/v1/admin-api/login/
+WARNING 2025-07-04 05:11:09,316 basehttp 18677 136167254116032 "POST /api/v1/admin-api/login/ HTTP/1.1" 404 10299
+WARNING 2025-07-04 05:11:09,316 basehttp 18677 136167254116032 "POST /api/v1/admin-api/login/ HTTP/1.1" 404 10299
+INFO 2025-07-04 05:11:09,322 monitoring 18677 136167254116032 Received metrics data: {'name': 'API_CALL', 'value': 193, 'url': 'http://localhost:5173/admin/login', 'startTime': 57515, 'userAgent': 'Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:139.0) Gecko/20100101 Firefox/139.0', 'timestamp': 1751605869318, 'sessionId': '1751605835587-hkg2fdafwg7', 'screenSize': {'width': 1366, 'height': 768}, 'viewportSize': {'width': 1310, 'height': 621}, 'devicePixelRatio': 1, 'connectionType': 'unknown', 'language': 'en-US', 'platform': 'Linux x86_64'}
+INFO 2025-07-04 05:11:09,323 basehttp 18677 136167254116032 "POST /api/v1/core/metrics HTTP/1.1" 200 49
+INFO 2025-07-04 05:11:09,323 basehttp 18677 136167254116032 "POST /api/v1/core/metrics HTTP/1.1" 200 49
+WARNING 2025-07-04 05:11:33,260 log 18677 136167254116032 Not Found: /api/v1/admin-api/login/
+WARNING 2025-07-04 05:11:33,260 basehttp 18677 136167254116032 "POST /api/v1/admin-api/login/ HTTP/1.1" 404 10299
+WARNING 2025-07-04 05:11:33,260 basehttp 18677 136167254116032 "POST /api/v1/admin-api/login/ HTTP/1.1" 404 10299
+INFO 2025-07-04 05:11:33,262 monitoring 18677 136167279294144 Received metrics data: {'name': 'INTERACTION_DELAY', 'value': 105, 'elementType': 'BUTTON', 'elementId': '', 'elementClass': '\n    px-4 py-2 rounded font-medium focus:outline-none transition-colors duration-200 \n    btn-primary bg-blue-500 hover:bg-blue-600 text-white \n    \n    bg-blue-600 hover:bg-blue-700 shadow-md text-base font-semibold py-2\n  ', 'rating': 'needs-improvement', 'url': 'http://localhost:5173/admin/login', 'userAgent': 'Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:139.0) Gecko/20100101 Firefox/139.0', 'timestamp': 1751605893235, 'sessionId': '1751605835587-hkg2fdafwg7', 'screenSize': {'width': 1366, 'height': 768}, 'viewportSize': {'width': 1310, 'height': 621}, 'devicePixelRatio': 1, 'connectionType': 'unknown', 'language': 'en-US', 'platform': 'Linux x86_64'}
+INFO 2025-07-04 05:11:33,263 basehttp 18677 136167279294144 "POST /api/v1/core/metrics HTTP/1.1" 200 49
+INFO 2025-07-04 05:11:33,263 basehttp 18677 136167279294144 "POST /api/v1/core/metrics HTTP/1.1" 200 49
+INFO 2025-07-04 05:12:10,571 monitoring 18677 136167254116032 Received metrics data: {'name': 'VISIBILITY_CHANGE', 'value': 1, 'visibilityState': 'visible', 'url': 'http://localhost:5173/admin/login', 'userAgent': 'Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:139.0) Gecko/20100101 Firefox/139.0', 'timestamp': 1751605930568, 'sessionId': '1751605835587-hkg2fdafwg7', 'screenSize': {'width': 1366, 'height': 768}, 'viewportSize': {'width': 1310, 'height': 621}, 'devicePixelRatio': 1, 'connectionType': 'unknown', 'language': 'en-US', 'platform': 'Linux x86_64'}
+INFO 2025-07-04 05:12:10,572 basehttp 18677 136167254116032 "POST /api/v1/core/metrics HTTP/1.1" 200 49
+INFO 2025-07-04 05:12:10,572 basehttp 18677 136167254116032 "POST /api/v1/core/metrics HTTP/1.1" 200 49
+WARNING 2025-07-04 05:12:38,328 log 18677 136167254116032 Not Found: /api/v1/admin-api/login/
+WARNING 2025-07-04 05:12:38,329 basehttp 18677 136167254116032 "POST /api/v1/admin-api/login/ HTTP/1.1" 404 10299
+WARNING 2025-07-04 05:12:38,329 basehttp 18677 136167254116032 "POST /api/v1/admin-api/login/ HTTP/1.1" 404 10299
+INFO 2025-07-04 05:12:38,396 monitoring 18677 136167254116032 Received metrics data: {'name': 'API_CALL', 'value': 109, 'url': 'http://localhost:5173/admin/login', 'startTime': 146613, 'userAgent': 'Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:139.0) Gecko/20100101 Firefox/139.0', 'timestamp': 1751605958349, 'sessionId': '1751605835587-hkg2fdafwg7', 'screenSize': {'width': 1366, 'height': 768}, 'viewportSize': {'width': 881, 'height': 621}, 'devicePixelRatio': 1, 'connectionType': 'unknown', 'language': 'en-US', 'platform': 'Linux x86_64'}
+INFO 2025-07-04 05:12:38,398 basehttp 18677 136167254116032 "POST /api/v1/core/metrics HTTP/1.1" 200 49
+INFO 2025-07-04 05:12:38,398 basehttp 18677 136167254116032 "POST /api/v1/core/metrics HTTP/1.1" 200 49
+INFO 2025-07-04 05:13:47,036 monitoring 18677 136167254116032 Received metrics data: {'name': 'VISIBILITY_CHANGE', 'value': 0, 'visibilityState': 'hidden', 'url': 'http://localhost:5173/admin/login', 'userAgent': 'Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:139.0) Gecko/20100101 Firefox/139.0', 'timestamp': 1751606027027, 'sessionId': '1751605835587-hkg2fdafwg7', 'screenSize': {'width': 1366, 'height': 768}, 'viewportSize': {'width': 336, 'height': 621}, 'devicePixelRatio': 1, 'connectionType': 'unknown', 'language': 'en-US', 'platform': 'Linux x86_64'}
+INFO 2025-07-04 05:13:47,037 basehttp 18677 136167254116032 "POST /api/v1/core/metrics HTTP/1.1" 200 49
+INFO 2025-07-04 05:13:47,037 basehttp 18677 136167254116032 "POST /api/v1/core/metrics HTTP/1.1" 200 49
+WARNING 2025-07-04 05:15:37,537 log 18677 136167254116032 Forbidden: /api/v1/progress/active-challenges/
+WARNING 2025-07-04 05:15:37,542 log 18677 136167279294144 Forbidden: /api/v1/progress/active-challenges/
+WARNING 2025-07-04 05:15:37,544 basehttp 18677 136167279294144 "GET /api/v1/progress/active-challenges/ HTTP/1.1" 403 58
+WARNING 2025-07-04 05:15:37,543 basehttp 18677 136167254116032 "GET /api/v1/progress/active-challenges/ HTTP/1.1" 403 58
+WARNING 2025-07-04 05:15:37,544 basehttp 18677 136167279294144 "GET /api/v1/progress/active-challenges/ HTTP/1.1" 403 58
+WARNING 2025-07-04 05:15:37,546 log 18677 136167270901440 Forbidden: /api/v1/progress/study-report/
+WARNING 2025-07-04 05:15:37,548 basehttp 18677 136167270901440 "GET /api/v1/progress/study-report/ HTTP/1.1" 403 58
+WARNING 2025-07-04 05:15:37,548 basehttp 18677 136167270901440 "GET /api/v1/progress/study-report/ HTTP/1.1" 403 58
+WARNING 2025-07-04 05:15:37,543 basehttp 18677 136167254116032 "GET /api/v1/progress/active-challenges/ HTTP/1.1" 403 58
+WARNING 2025-07-04 05:15:37,557 log 18677 136167254116032 Forbidden: /api/v1/progress/study-report/
+WARNING 2025-07-04 05:15:37,559 basehttp 18677 136167254116032 "GET /api/v1/progress/study-report/ HTTP/1.1" 403 58
+WARNING 2025-07-04 05:15:37,559 basehttp 18677 136167254116032 "GET /api/v1/progress/study-report/ HTTP/1.1" 403 58
+INFO 2025-07-04 05:15:37,670 monitoring 18677 136167254116032 Received metrics data: {'name': 'API_CALL', 'value': 67, 'url': 'http://localhost:5173/admin/login', 'startTime': 1904, 'userAgent': 'Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:139.0) Gecko/20100101 Firefox/139.0', 'timestamp': 1751606137617, 'sessionId': '1751605835587-hkg2fdafwg7', 'screenSize': {'width': 1366, 'height': 768}, 'viewportSize': {'width': 336, 'height': 621}, 'devicePixelRatio': 1, 'connectionType': 'unknown', 'language': 'en-US', 'platform': 'Linux x86_64'}
+INFO 2025-07-04 05:15:37,675 basehttp 18677 136167254116032 "POST /api/v1/core/metrics HTTP/1.1" 200 49
+INFO 2025-07-04 05:15:37,675 basehttp 18677 136167254116032 "POST /api/v1/core/metrics HTTP/1.1" 200 49
+INFO 2025-07-04 05:20:33,225 monitoring 18677 136167254116032 Received metrics data: {'name': 'first-contentful-paint', 'value': 297552, 'rating': 'poor', 'url': 'http://localhost:5173/admin/login', 'userAgent': 'Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:139.0) Gecko/20100101 Firefox/139.0', 'timestamp': 1751606433133, 'sessionId': '1751605835587-hkg2fdafwg7', 'screenSize': {'width': 1366, 'height': 768}, 'viewportSize': {'width': 336, 'height': 621}, 'devicePixelRatio': 1, 'connectionType': 'unknown', 'language': 'en-US', 'platform': 'Linux x86_64'}
+INFO 2025-07-04 05:20:33,233 basehttp 18677 136167254116032 "POST /api/v1/core/metrics HTTP/1.1" 200 49
+INFO 2025-07-04 05:20:33,233 basehttp 18677 136167254116032 "POST /api/v1/core/metrics HTTP/1.1" 200 49
+WARNING 2025-07-04 05:20:52,601 log 18677 136167254116032 Not Found: /api/v1/admin-api/login/
+WARNING 2025-07-04 05:20:52,602 basehttp 18677 136167254116032 "POST /api/v1/admin-api/login/ HTTP/1.1" 404 10299
+WARNING 2025-07-04 05:20:52,602 basehttp 18677 136167254116032 "POST /api/v1/admin-api/login/ HTTP/1.1" 404 10299
+INFO 2025-07-04 05:20:52,639 monitoring 18677 136167254116032 Received metrics data: {'name': 'API_CALL', 'value': 52, 'url': 'http://localhost:5173/admin/login', 'startTime': 316977, 'userAgent': 'Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:139.0) Gecko/20100101 Firefox/139.0', 'timestamp': 1751606452622, 'sessionId': '1751605835587-hkg2fdafwg7', 'screenSize': {'width': 1366, 'height': 768}, 'viewportSize': {'width': 336, 'height': 621}, 'devicePixelRatio': 1, 'connectionType': 'unknown', 'language': 'en-US', 'platform': 'Linux x86_64'}
+INFO 2025-07-04 05:20:52,641 basehttp 18677 136167254116032 "POST /api/v1/core/metrics HTTP/1.1" 200 49
+INFO 2025-07-04 05:20:52,641 basehttp 18677 136167254116032 "POST /api/v1/core/metrics HTTP/1.1" 200 49
+WARNING 2025-07-04 05:20:58,364 log 18677 136167270901440 Not Found: /api/v1/admin-api/login/
+WARNING 2025-07-04 05:20:58,365 basehttp 18677 136167270901440 "POST /api/v1/admin-api/login/ HTTP/1.1" 404 10299
+WARNING 2025-07-04 05:20:58,365 basehttp 18677 136167270901440 "POST /api/v1/admin-api/login/ HTTP/1.1" 404 10299
+WARNING 2025-07-04 05:20:58,462 log 18677 136167270901440 Not Found: /favicon.ico
+WARNING 2025-07-04 05:20:58,463 basehttp 18677 136167270901440 "GET /favicon.ico HTTP/1.1" 404 4055
+WARNING 2025-07-04 05:20:58,463 basehttp 18677 136167270901440 "GET /favicon.ico HTTP/1.1" 404 4055
+INFO 2025-07-04 05:21:03,512 monitoring 18677 136167254116032 Received metrics data: {'name': 'VISIBILITY_CHANGE', 'value': 1, 'visibilityState': 'visible', 'url': 'http://localhost:5173/admin/login', 'userAgent': 'Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:139.0) Gecko/20100101 Firefox/139.0', 'timestamp': 1751606463471, 'sessionId': '1751605835587-hkg2fdafwg7', 'screenSize': {'width': 1366, 'height': 768}, 'viewportSize': {'width': 336, 'height': 621}, 'devicePixelRatio': 1, 'connectionType': 'unknown', 'language': 'en-US', 'platform': 'Linux x86_64'}
+INFO 2025-07-04 05:21:03,517 basehttp 18677 136167254116032 "POST /api/v1/core/metrics HTTP/1.1" 200 49
+INFO 2025-07-04 05:21:03,517 basehttp 18677 136167254116032 "POST /api/v1/core/metrics HTTP/1.1" 200 49
+WARNING 2025-07-04 05:21:19,252 log 18677 136167254116032 Not Found: /api/v1/admin-api/login/
+WARNING 2025-07-04 05:21:19,253 basehttp 18677 136167254116032 "POST /api/v1/admin-api/login/ HTTP/1.1" 404 10299
+WARNING 2025-07-04 05:21:19,253 basehttp 18677 136167254116032 "POST /api/v1/admin-api/login/ HTTP/1.1" 404 10299
+INFO 2025-07-04 05:21:19,325 monitoring 18677 136167254116032 Received metrics data: {'name': 'API_CALL', 'value': 56, 'url': 'http://localhost:5173/admin/login', 'startTime': 343624, 'userAgent': 'Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:139.0) Gecko/20100101 Firefox/139.0', 'timestamp': 1751606479277, 'sessionId': '1751605835587-hkg2fdafwg7', 'screenSize': {'width': 1366, 'height': 768}, 'viewportSize': {'width': 336, 'height': 621}, 'devicePixelRatio': 1, 'connectionType': 'unknown', 'language': 'en-US', 'platform': 'Linux x86_64'}
+INFO 2025-07-04 05:21:19,326 basehttp 18677 136167254116032 "POST /api/v1/core/metrics HTTP/1.1" 200 49
+INFO 2025-07-04 05:21:19,326 basehttp 18677 136167254116032 "POST /api/v1/core/metrics HTTP/1.1" 200 49
+INFO 2025-07-04 05:21:30,336 monitoring 18677 136167254116032 Received metrics data: {'name': 'VISIBILITY_CHANGE', 'value': 0, 'visibilityState': 'hidden', 'url': 'http://localhost:5173/admin/login', 'userAgent': 'Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:139.0) Gecko/20100101 Firefox/139.0', 'timestamp': 1751606490330, 'sessionId': '1751605835587-hkg2fdafwg7', 'screenSize': {'width': 1366, 'height': 768}, 'viewportSize': {'width': 336, 'height': 621}, 'devicePixelRatio': 1, 'connectionType': 'unknown', 'language': 'en-US', 'platform': 'Linux x86_64'}
+INFO 2025-07-04 05:21:30,337 basehttp 18677 136167254116032 "POST /api/v1/core/metrics HTTP/1.1" 200 49
+INFO 2025-07-04 05:21:30,337 basehttp 18677 136167254116032 "POST /api/v1/core/metrics HTTP/1.1" 200 49
+WARNING 2025-07-04 05:21:43,776 log 18677 136167254116032 Forbidden: /api/v1/progress/active-challenges/
+WARNING 2025-07-04 05:21:43,777 basehttp 18677 136167254116032 "GET /api/v1/progress/active-challenges/ HTTP/1.1" 403 58
+WARNING 2025-07-04 05:21:43,777 basehttp 18677 136167254116032 "GET /api/v1/progress/active-challenges/ HTTP/1.1" 403 58
+WARNING 2025-07-04 05:21:43,787 log 18677 136167254116032 Forbidden: /api/v1/progress/active-challenges/
+WARNING 2025-07-04 05:21:43,791 log 18677 136167279294144 Forbidden: /api/v1/progress/study-report/
+WARNING 2025-07-04 05:21:43,791 basehttp 18677 136167254116032 "GET /api/v1/progress/active-challenges/ HTTP/1.1" 403 58
+WARNING 2025-07-04 05:21:43,791 basehttp 18677 136167254116032 "GET /api/v1/progress/active-challenges/ HTTP/1.1" 403 58
+WARNING 2025-07-04 05:21:43,792 basehttp 18677 136167279294144 "GET /api/v1/progress/study-report/ HTTP/1.1" 403 58
+WARNING 2025-07-04 05:21:43,792 basehttp 18677 136167279294144 "GET /api/v1/progress/study-report/ HTTP/1.1" 403 58
+WARNING 2025-07-04 05:21:43,803 log 18677 136167279294144 Forbidden: /api/v1/progress/study-report/
+WARNING 2025-07-04 05:21:43,803 basehttp 18677 136167279294144 "GET /api/v1/progress/study-report/ HTTP/1.1" 403 58
+WARNING 2025-07-04 05:21:43,803 basehttp 18677 136167279294144 "GET /api/v1/progress/study-report/ HTTP/1.1" 403 58
+INFO 2025-07-04 05:21:43,864 monitoring 18677 136167254116032 Received metrics data: {'name': 'API_CALL', 'value': 53, 'url': 'http://localhost:5173/admin/login', 'startTime': 1068, 'userAgent': 'Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:139.0) Gecko/20100101 Firefox/139.0', 'timestamp': 1751606503829, 'sessionId': '1751605835587-hkg2fdafwg7', 'screenSize': {'width': 1366, 'height': 768}, 'viewportSize': {'width': 336, 'height': 621}, 'devicePixelRatio': 1, 'connectionType': 'unknown', 'language': 'en-US', 'platform': 'Linux x86_64'}
+INFO 2025-07-04 05:21:43,867 basehttp 18677 136167254116032 "POST /api/v1/core/metrics HTTP/1.1" 200 49
+INFO 2025-07-04 05:21:43,867 basehttp 18677 136167254116032 "POST /api/v1/core/metrics HTTP/1.1" 200 49
+INFO 2025-07-04 05:22:38,876 autoreload 18677 136167573339008 /home/aspl-81/PycharmProjects/Askira.ai/Askira-Backend/admin/views.py changed, reloading.
+INFO 2025-07-04 05:22:38,876 autoreload 18677 136167573339008 /home/aspl-81/PycharmProjects/Askira.ai/Askira-Backend/admin/views.py changed, reloading.
+INFO 2025-07-04 05:22:41,524 autoreload 19916 130245347691392 Watching for file changes with StatReloader
+INFO 2025-07-04 05:22:41,524 autoreload 19916 130245347691392 Watching for file changes with StatReloader
+INFO 2025-07-04 05:23:00,995 autoreload 19916 130245347691392 /home/aspl-81/PycharmProjects/Askira.ai/Askira-Backend/admin/views.py changed, reloading.
+INFO 2025-07-04 05:23:00,995 autoreload 19916 130245347691392 /home/aspl-81/PycharmProjects/Askira.ai/Askira-Backend/admin/views.py changed, reloading.
+INFO 2025-07-04 05:23:03,590 autoreload 19938 125833520896896 Watching for file changes with StatReloader
+INFO 2025-07-04 05:23:03,590 autoreload 19938 125833520896896 Watching for file changes with StatReloader
+INFO 2025-07-04 05:23:38,518 autoreload 19938 125833520896896 /home/aspl-81/PycharmProjects/Askira.ai/Askira-Backend/admin/views.py changed, reloading.
+INFO 2025-07-04 05:23:38,518 autoreload 19938 125833520896896 /home/aspl-81/PycharmProjects/Askira.ai/Askira-Backend/admin/views.py changed, reloading.
+INFO 2025-07-04 05:23:40,900 autoreload 19953 124658604505984 Watching for file changes with StatReloader
+INFO 2025-07-04 05:23:40,900 autoreload 19953 124658604505984 Watching for file changes with StatReloader
+INFO 2025-07-04 05:23:49,657 autoreload 19953 124658604505984 /home/aspl-81/PycharmProjects/Askira.ai/Askira-Backend/Askira/settings/base.py changed, reloading.
+INFO 2025-07-04 05:23:49,657 autoreload 19953 124658604505984 /home/aspl-81/PycharmProjects/Askira.ai/Askira-Backend/Askira/settings/base.py changed, reloading.

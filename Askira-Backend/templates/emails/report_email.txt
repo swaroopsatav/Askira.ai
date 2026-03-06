@@ -1,0 +1,26 @@
+Hello {{ user.first_name|default:user.username }},
+
+Your {{ report.get_report_type_display|lower }} study report for the period
+{{ report.start_date|date:"F j, Y" }} to {{ report.end_date|date:"F j, Y" }} is ready.
+
+Report Details:
+- Title: {{ report.title }}
+- Type: {{ report.get_report_type_display }}
+- Period: {{ report.start_date|date:"F j, Y" }} to {{ report.end_date|date:"F j, Y" }}
+- Generated on: {{ report.generated_at|date:"F j, Y H:i"|default:"Now" }}
+- Format: {{ report.get_format_display }}
+
+You can download the report by clicking the link below or by visiting your dashboard.
+
+Download Report: {{ site_url }}{% url 'report-download' report.id %}
+
+If you have any questions about your report, please don't hesitate to contact our support team.
+
+Best regards,
+{{ site_name }} Team
+
+---
+This is an automated message, please do not reply directly to this email.
+{% if unsubscribe_url %}
+To unsubscribe from these notifications, visit: {{ unsubscribe_url }}
+{% endif %}

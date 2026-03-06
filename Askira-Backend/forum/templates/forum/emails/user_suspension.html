@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Account Suspension</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .suspension-header {
+            background-color: #ff9900;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .suspension-info {
+            background-color: #f9f9f9;
+            border-left: 4px solid #ff9900;
+            padding: 10px 15px;
+            margin-bottom: 20px;
+        }
+        .suspension-reason {
+            background-color: #f9f9f9;
+            border-left: 4px solid #ff9900;
+            padding: 10px 15px;
+            margin-bottom: 20px;
+        }
+        .suspension-details {
+            background-color: #f9f9f9;
+            border-left: 4px solid #ddd;
+            padding: 10px 15px;
+            margin-bottom: 20px;
+        }
+        .footer {
+            font-size: 12px;
+            color: #777;
+            margin-top: 30px;
+            padding-top: 10px;
+            border-top: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+    <div class="suspension-header">
+        <h2>Account Temporarily Suspended</h2>
+    </div>
+    
+    <p>Dear {{ user.username }},</p>
+    
+    <p>This is a notification regarding your account on {{ site_name }}.</p>
+    
+    <div class="suspension-info">
+        <p><strong>Your account has been temporarily suspended until:</strong></p>
+        <p>{{ suspension.end_date|date:"F j, Y, g:i a" }}</p>
+    </div>
+    
+    <div class="suspension-reason">
+        <p><strong>Reason for suspension:</strong></p>
+        <p>{{ suspension.reason }}</p>
+    </div>
+    
+    {% if details %}
+    <div class="suspension-details">
+        <p><strong>Additional details:</strong></p>
+        <p>{{ details }}</p>
+    </div>
+    {% endif %}
+    
+    <p>During this suspension period, you will not be able to post new threads or replies on the forum. You can still access and read existing content.</p>
+    
+    <p>This action was taken in accordance with our community guidelines. Repeated violations after your suspension ends may result in a permanent ban from the forum.</p>
+    
+    <p>If you believe this suspension was made in error, please contact our support team.</p>
+    
+    <p>Thank you for your understanding.</p>
+    
+    <p>Regards,<br>
+    The {{ site_name }} Moderation Team</p>
+    
+    <div class="footer">
+        <p>This is an automated message. Please do not reply directly to this email.</p>
+    </div>
+</body>
+</html>

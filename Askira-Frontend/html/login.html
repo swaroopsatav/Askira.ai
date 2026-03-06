@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>:: Askira ::</title>
+    <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-96x96.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css"  />
+    <link href="css/askira.css" rel="stylesheet">
+  </head>
+    <body class="">
+ <header id="masthead" class="fixed-top">
+ <nav class="navbar navbar-expand-lg bg-body-tertiary pt-0 pb-0 border border-start-0 border-end-0 border-top-0">
+  <div class="container">
+    <a href="#" data-bs-toggle="offcanvas" data-bs-target="#offcanvasMenu" class="nav-btn d-flex d-md-flex d-lg-none" ><img src="img/nav-btn.png"></a>
+    
+	<a class="navbar-brand pt-3 pb-3 m-0" href="#"><img src="img/brand.png"></a>
+	
+	<a href="#" class="d-flex d-md-flex d-lg-none"><img src="img/signin.png"></a>
+    <!--button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button-->
+	<div class="collapse navbar-collapse" id="navbarNavDropdown">
+      <ul class="navbar-nav ms-auto">
+        <!--li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="#">Home</a>
+        </li-->
+        <li class="nav-item">
+          <a class="nav-link" href="#">Try For Free</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Features</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Subscription Plans</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Community</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Support</a>
+        </li>
+      </ul>
+    </div>
+	<a href="#" class="btn btn-gradient d-none d-md-none d-lg-flex">Sign In</a>
+</div>
+</nav>
+ <!-- End -->
+<!-- Offcanvas menu -->
+<div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasMenu">
+  <div class="offcanvas-header">
+    <a class="navbar-brand" href="#"><img src="img/brand.png"></a>
+    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <ul class="nav flex-column">
+              <li class="nav-item">
+          <a class="nav-link" href="#">Try For Free</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Features</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Subscription Plans</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Community</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Support</a>
+        </li>
+    </ul>
+  </div>
+ <div class="offcanvas-footer p-3">
+ <a href="#" class="btn btn-gradient mw-100 w-100">Sign In</a>
+ </div>
+  
+</div>
+<!-- Offcanvas menu end-->
+</header>
+
+<main id="pagemain">
+<section id="loginsection">
+<div class="container pt-5 pb-5">
+<div class="login-forms ps-4 pe-4 ps-md-0 pe-md-0">
+<div class="form-insides ms-auto me-auto pt-5 pb-5">
+  <h2 class="text-center mb-5">Sign In</h2>
+  <form id="loginForm" novalidate>
+    <!-- Email Field -->
+    <div class="mb-4 position-relative">
+      <img src="img/email.png" class="icon-main position-absolute">
+      <input type="email" id="email" name="email" placeholder="Email" class="form-control" required>
+      <div id="emailError" class="invalid-feedback"></div>
+    </div>
+
+    <!-- Password Field -->
+    <div class="mb-4 position-relative">
+      <img src="img/password.png" class="icon-main position-absolute">
+      <input type="password" id="password" name="password" placeholder="Password" class="form-control" required>
+      <img src="img/eye.png" class="icon-eye position-absolute">
+      <div id="passwordError" class="invalid-feedback"></div>
+    </div>
+
+    <div class="mb-4"><a href="#" class="text-danger">Forgot Password</a></div>
+    <!-- Submit Button -->
+    <div class="mb-4">
+      <button type="submit" class="btn btn-gradient w-100 mw-100">Sign In</button>
+    </div>
+  </form>
+  
+  <div class="mb-4 text-center">Don’t have an account? <a href="#" class="text-primary">Sign Up</a></div>
+  <div class="mb-4 text-center">OR</div>
+  <div class="mb-4 text-center">
+    <button type="button" class="btn btn-outline-secondary w-100 mw-100 d-flex gap-3 align-items-center justify-content-center">
+      <img src="img/google-ico.png">Continue with Google
+    </button>
+  </div>
+  <div class="mb-0 text-center">
+    <button type="button" class="btn btn-outline-secondary w-100 mw-100 d-flex gap-3 align-items-center justify-content-center">
+      <img src="img/fb-ico.png">Continue with Facebook
+    </button>
+  </div>
+</div>
+</div>
+</section>
+ </main>
+<!-- Jquery -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<!-- Bootstrap 5 JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script type="text/javascript">
+// dropdown on hover
+document.addEventListener('DOMContentLoaded', function () {
+    const dropdowns = document.querySelectorAll('.nav-item.dropdown');
+
+    dropdowns.forEach(dropdown => {
+      const toggle = dropdown.querySelector('.dropdown-toggle');
+      const menu = dropdown.querySelector('.dropdown-menu');
+
+      function isDesktop() {
+        return window.innerWidth >= 1080;
+      }
+
+      dropdown.addEventListener('mouseenter', function () {
+        if (isDesktop()) {
+          dropdown.classList.add('dropdown-hover');
+        }
+      });
+
+      dropdown.addEventListener('mouseleave', function () {
+        if (isDesktop()) {
+          dropdown.classList.remove('dropdown-hover');
+        }
+      });
+
+      // Reset on resize
+      window.addEventListener('resize', function () {
+        if (!isDesktop()) {
+          dropdown.classList.remove('dropdown-hover');
+        }
+      });
+    });
+  });
+//hide show header
+window.addEventListener('scroll', () => {
+  const header = document.querySelector('#masthead');
+  if (window.scrollY > 150) {
+    header.classList.add('scrolled');
+  } else {
+    header.classList.remove('scrolled');
+  }
+});
+// person image
+ window.addEventListener('load', () => {
+    const tl = gsap.timeline();
+
+    tl.from(".person-img", {
+      y: 200,
+      opacity: 0,
+      duration: 1.5,
+      ease: "power3.out"
+    })
+
+    .to([".boxleft", ".boxright"], {
+      opacity: 1,
+      duration: 1,
+      stagger: 0.3,
+      ease: "power2.out"
+    });
+  });
+// login form validation
+document.getElementById('loginForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+
+  const email = document.getElementById('email');
+  const password = document.getElementById('password');
+  const emailError = document.getElementById('emailError');
+  const passwordError = document.getElementById('passwordError');
+
+  let isValid = true;
+
+  // Reset error states
+  email.classList.remove('is-invalid');
+  password.classList.remove('is-invalid');
+  emailError.textContent = '';
+  passwordError.textContent = '';
+
+  // Email Validation
+  const emailVal = email.value.trim();
+  if (!emailVal) {
+    email.classList.add('is-invalid');
+    emailError.textContent = 'Email is required.';
+    isValid = false;
+  } else if (!/^\S+@\S+\.\S+$/.test(emailVal)) {
+    email.classList.add('is-invalid');
+    emailError.textContent = 'Enter a valid email address.';
+    isValid = false;
+  }
+
+  // Password Validation
+  const passVal = password.value.trim();
+  if (!passVal) {
+    password.classList.add('is-invalid');
+    passwordError.textContent = 'Password is required.';
+    isValid = false;
+  } else if (passVal.length < 6) {
+    password.classList.add('is-invalid');
+    passwordError.textContent = 'Password must be at least 6 characters.';
+    isValid = false;
+  }
+
+  if (isValid) {
+    // Optional: show success message or submit
+    alert('Login successful!');
+    // You can now use fetch() to send the data
+  }
+});
+</script>
+
+</body>
+</html>

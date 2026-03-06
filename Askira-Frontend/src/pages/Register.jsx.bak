@@ -1,0 +1,574 @@
+import React, { useState, useEffect, useRef } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '../contexts/AuthContext';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+// Register GSAP plugins
+gsap.registerPlugin(ScrollTrigger);
+
+// Add Google reCAPTCHA script if needed
+function RecaptchaLoader() {
+  useEffect(() => {
+    if (import.meta.env.VITE_RECAPTCHA_SITE_KEY) {
+      const recaptchaScript = document.createElement('script');
+      recaptchaScript.src = `https://www.google.com/recaptcha/api.js?render=${import.meta.env.VITE_RECAPTCHA_SITE_KEY}`;
+      recaptchaScript.async = true;
+      recaptchaScript.defer = true;
+      document.body.appendChild(recaptchaScript);
+
+      return () => {
+        // Cleanup
+        if (recaptchaScript.parentNode) {
+          document.body.removeChild(recaptchaScript);
+        }
+      };
+    }
+  }, []);
+
+  return null;
+}
+
+function Register() {
+  const [form, setForm] = useState({
+    fullname: '',
+    email: '',
+    password: '',
+    terms: false,
+    marketing: true
+  });
+  
+  const [errors, setErrors] = useState({});
+  const [showPassword, setShowPassword] = useState(false);
+  const [passwordStrength, setPasswordStrength] = useState(0);
+  const [success, setSuccess] = useState('');
+  const [passwordFocused, setPasswordFocused] = useState(false);
+  const { register, loading, error, googleSignIn } = useAuth();
+  const navigate = useNavigate();
+  const formRef = useRef(null);
+  const googleButtonRef = useRef(null);
+
+  // Initialize animations and Google Sign-In
+  useEffect(() => {
+    // Initialize GSAP animations
+    gsap.from('.form-container', {
+      opacity: 0,
+      y: 50,
+      duration: 0.8,
+      ease: 'power3.out'
+    });
+
+    const initializeGoogleSignIn = () => {
+      if (window.google && googleButtonRef.current) {
+        window.google.accounts.id.initialize({
+          client_id: import.meta.env.VITE_GOOGLE_CLIENT_ID,
+          callback: handleGoogleSignIn,
+          auto_select: false,
+          context: 'signup'
+        });
+
+        window.google.accounts.id.renderButton(
+          googleButtonRef.current,
+          { 
+            type: 'standard',
+            theme: 'outline',
+            size: 'large',
+            text: 'signup_with',
+            width: googleButtonRef.current?.offsetWidth || 300
+          }
+        );
+      }
+    };
+
+    // Add Google script if not already loaded
+    if (window.google) {
+      initializeGoogleSignIn();
+    } else {
+      if (!document.querySelector('script[src*="accounts.google.com/gsi"]')) {
+        const script = document.createElement('script');
+        script.src = 'https://accounts.google.com/gsi/client';
+        script.async = true;
+        script.defer = true;
+        script.onload = initializeGoogleSignIn;
+        document.body.appendChild(script);
+      }
+    }
+
+    return () => {
+      // Cleanup if needed
+      if (window.google && window.google.accounts) {
+        window.google.accounts.id.cancel();
+      }
+    };
+  }, []);
+
+  // Check password strength
+  useEffect(() => {
+    if (form.password) {
+      const hasUpperCase = /[A-Z]/.test(form.password);
+      const hasLowerCase = /[a-z]/.test(form.password);
+      const hasNumbers = /\d/.test(form.password);
+      const hasSpecialChar = /[!@#$%^&*(),.?":{}|<>]/.test(form.password);
+      
+      let strength = 0;
+      if (form.password.length >= 8) strength++;
+      if (hasUpperCase) strength++;
+      if (hasLowerCase) strength++;
+      if (hasNumbers) strength++;
+      if (hasSpecialChar) strength++;
+      
+      setPasswordStrength(Math.min(Math.floor(strength / 2), 4)); // Convert to 0-4 scale
+    } else {
+      setPasswordStrength(0);
+    }
+  }, [form.password]);
+
+  const handleChange = (e) => {
+    const { name, value, type, checked } = e.target;
+    setForm(prev => ({ ...prev, [name]: type === 'checkbox' ? checked : value }));
+    if (errors[name]) {
+      setErrors(prev => ({ ...prev, [name]: '' }));
+    }
+  };
+
+  const validate = () => {
+    const newErrors = {};
+    let isValid = true;
+
+    // Validate fullname
+    if (!form.fullname.trim()) {
+      newErrors.fullname = 'Full name is required';
+      isValid = false;
+    }
+
+    // Validate email
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!form.email.trim()) {
+      newErrors.email = 'Email is required';
+      isValid = false;
+    } else if (!emailRegex.test(form.email)) {
+      newErrors.email = 'Please enter a valid email address';
+      isValid = false;
+    }
+
+    // Validate password
+    if (!form.password) {
+      newErrors.password = 'Password is required';
+      isValid = false;
+    } else if (form.password.length < 8) {
+      newErrors.password = 'Password must be at least 8 characters long';
+      isValid = false;
+    } else if (!/(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*])/.test(form.password)) {
+      newErrors.password = 'Password must include uppercase, lowercase, number, and special character';
+      isValid = false;
+    }
+
+    // Validate terms
+    if (!form.terms) {
+      newErrors.terms = 'You must agree to the Terms of Service and Privacy Policy';
+      isValid = false;
+    }
+
+    setErrors(newErrors);
+    return isValid;
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (validate()) {
+      try {
+        await register({
+          username: form.email,
+          email: form.email,
+          password: form.password,
+          firstname: form.fullname.split(' ')[0],
+          lastname: form.fullname.split(' ').slice(1).join(' '),
+          terms_accepted: form.terms,
+          marketing_consent: form.marketing
+        });
+        
+        setSuccess('Registration successful! Please check your email to verify your account.');
+        
+        // Animate success message
+        gsap.from('.alert-success', {
+          y: -20,
+          opacity: 0,
+          duration: 0.5
+        });
+        
+        // Redirect to login after delay
+        setTimeout(() => {
+          navigate('/login', { state: { email: form.email } });
+        }, 2000);
+      } catch (err) {
+        console.error('Registration error:', err);
+        setErrors(prev => ({
+          ...prev,
+          form: err.response?.data?.message || 'Registration failed. Please try again.'
+        }));
+      }
+    }
+  };
+  
+  const handleGoogleSignIn = async (response) => {
+    try {
+      await googleSignIn(response.credential);
+      navigate('/dashboard');
+    } catch (err) {
+      console.error('Google sign in error:', err);
+      setErrors(prev => ({
+        ...prev,
+        form: 'Google sign in failed. Please try again.'
+      }));
+    }
+  };
+
+  // Password strength indicator
+  const getPasswordStrengthClass = () => {
+    const classes = ['bg-danger', 'bg-warning', 'bg-info', 'bg-primary', 'bg-success'];
+    return classes[passwordStrength] || 'bg-danger';
+  };
+
+  // Password strength text
+  const getPasswordStrengthText = () => {
+    const texts = ['Very Weak', 'Weak', 'Fair', 'Strong', 'Very Strong'];
+    return texts[passwordStrength] || 'Very Weak';
+  };
+
+  return (
+    <main id="pagemain">
+      <section id="loginsection" className="py-5">
+        <div className="container">
+          <div className="row justify-content-center">
+            <div className="col-md-8 col-lg-6">
+              <div className="form-container bg-white p-4 p-md-5 rounded-4 shadow-sm">
+                {/* Logo */}
+                <div className="text-center mb-5">
+                  <h2 className="fw-bold text-primary mb-1">Create Account</h2>
+                  <p className="text-muted">Join Askira.ai to start your learning journey</p>
+                </div>
+
+                {/* Success Message */}
+                {success && (
+                  <div className="alert alert-success alert-dismissible fade show" role="alert">
+                    {success}
+                    <button type="button" className="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                  </div>
+                )}
+
+                {/* Form Error */}
+                {errors.form && (
+                  <div className="alert alert-danger alert-dismissible fade show" role="alert">
+                    <i className="fas fa-exclamation-circle me-2"></i>
+                    {errors.form}
+                    <button type="button" className="btn-close" onClick={() => setErrors(prev => ({...prev, form: ''}))} aria-label="Close"></button>
+                  </div>
+                )}
+
+                {/* Google Sign-In Button */}
+                <div className="mb-4">
+                  <div ref={googleButtonRef} className="w-100"></div>
+                </div>
+
+                {/* Divider */}
+                <div className="position-relative my-4">
+                  <hr className="my-4" />
+                  <div className="position-absolute top-50 start-50 translate-middle bg-white px-3 text-muted small">
+                    or sign up with email
+                  </div>
+                </div>
+
+                {/* Registration Form */}
+                <form id="registerForm" onSubmit={handleSubmit} noValidate>
+                  {/* Full Name */}
+                  <div className="mb-4">
+                    <label htmlFor="fullname" className="form-label fw-medium">Full Name</label>
+                    <div className="input-group">
+                      <span className="input-group-text bg-light border-end-0">
+                        <i className="fas fa-user text-muted"></i>
+                      </span>
+                      <input
+                        type="text"
+                        id="fullname"
+                        name="fullname"
+                        className={`form-control ${errors.fullname ? 'is-invalid' : ''}`}
+                        placeholder="Enter your full name"
+                        value={form.fullname}
+                        onChange={handleChange}
+                        required
+                      />
+                      {errors.fullname && (
+                        <div className="invalid-feedback">{errors.fullname}</div>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Email */}
+                  <div className="mb-4">
+                    <label htmlFor="email" className="form-label fw-medium">Email Address</label>
+                    <div className="input-group">
+                      <span className="input-group-text bg-light border-end-0">
+                        <i className="fas fa-envelope text-muted"></i>
+                      </span>
+                      <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        className={`form-control ${errors.email ? 'is-invalid' : ''}`}
+                        placeholder="Enter your email"
+                        value={form.email}
+                        onChange={handleChange}
+                        required
+                      />
+                      {errors.email && (
+                        <div className="invalid-feedback">{errors.email}</div>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Password */}
+                  <div className="mb-4">
+                    <label htmlFor="password" className="form-label fw-medium">Password</label>
+                    <div className="input-group">
+                      <span className="input-group-text bg-light border-end-0">
+                        <i className="fas fa-lock text-muted"></i>
+                      </span>
+                      <input
+                        type={showPassword ? 'text' : 'password'}
+                        id="password"
+                        name="password"
+                        className={`form-control ${errors.password ? 'is-invalid' : ''}`}
+                        placeholder="Create a strong password"
+                        value={form.password}
+                        onChange={handleChange}
+                        onFocus={() => setPasswordFocused(true)}
+                        onBlur={() => setPasswordFocused(false)}
+                        required
+                      />
+                      <button
+                        className="btn btn-outline-secondary border-start-0"
+                        type="button"
+                        onClick={() => setShowPassword(!showPassword)}
+                      >
+                        <i className={`fas ${showPassword ? 'fa-eye-slash' : 'fa-eye'}`}></i>
+                      </button>
+                      {errors.password && (
+                        <div className="invalid-feedback">{errors.password}</div>
+                      )}
+                    </div>
+                    
+                    {/* Password Strength Meter */}
+                    {(passwordFocused || form.password) && (
+                      <div className="mt-2">
+                        <div className="d-flex justify-content-between mb-1">
+                          <small className="text-muted">Password Strength:</small>
+                          <small className={`fw-medium text-${getPasswordStrengthClass().replace('bg-', '')}`}>
+                            {getPasswordStrengthText()}
+                          </small>
+                        </div>
+                        <div className="progress" style={{ height: '4px' }}>
+                          <div 
+                            className={`progress-bar ${getPasswordStrengthClass()}`} 
+                            role="progressbar" 
+                            style={{ width: `${(passwordStrength + 1) * 20}%` }}
+                            aria-valuenow={(passwordStrength + 1) * 20}
+                            aria-valuemin="0"
+                            aria-valuemax="100"
+                          ></div>
+                        </div>
+                        <small className="form-text text-muted">
+                          Use 8+ characters with a mix of letters, numbers & symbols
+                        </small>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Terms and Conditions */}
+                  <div className="mb-4">
+                    <div className="form-check">
+                      <input
+                        className={`form-check-input ${errors.terms ? 'is-invalid' : ''}`}
+                        type="checkbox"
+                        id="terms"
+                        name="terms"
+                        checked={form.terms}
+                        onChange={handleChange}
+                        required
+                      />
+                      <label className="form-check-label" htmlFor="terms">
+                        I agree to the{' '}
+                        <a href="/terms" target="_blank" rel="noopener noreferrer" className="text-primary">
+                          Terms of Service
+                        </a>{' '}
+                        and{' '}
+                        <a href="/privacy" target="_blank" rel="noopener noreferrer" className="text-primary">
+                          Privacy Policy
+                        </a>
+                      </label>
+                      {errors.terms && (
+                        <div className="invalid-feedback d-block">{errors.terms}</div>
+                      )}
+                    </div>
+                    
+                    <div className="form-check mt-2">
+                      <input
+                        className="form-check-input"
+                        type="checkbox"
+                        id="marketing"
+                        name="marketing"
+                        checked={form.marketing}
+                        onChange={handleChange}
+                      />
+                      <label className="form-check-label text-muted small" htmlFor="marketing">
+                        I want to receive product updates and educational content via email
+                      </label>
+                    </div>
+                  </div>
+
+                  {/* Security Info */}
+                  <div className="alert alert-info small mb-4">
+                    <div className="d-flex align-items-center">
+                      <i className="fas fa-shield-alt me-2"></i>
+                      <div>
+                        <strong>Your security is important to us</strong>
+                        <ul className="mb-0 mt-1">
+                          <li>We use industry-standard encryption</li>
+                          <li>Your password is hashed and never stored in plain text</li>
+                          <li>We'll never share your information without your consent</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Submit Button */}
+                  <div className="d-grid gap-2 mb-4">
+                    <button
+                      type="submit"
+                      className="btn btn-primary btn-lg py-3 shadow-sm register-btn"
+                      disabled={loading}
+                    >
+                      {loading ? (
+                        <>
+                          <span className="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                          Creating Account...
+                        </>
+                      ) : (
+                        <>
+                          <span className="btn-text">Register Now</span>
+                          <i className="fas fa-arrow-right ms-2"></i>
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </form>
+
+                {/* Login Link */}
+                <div className="text-center mt-4 pt-3 border-top">
+                  <p className="text-muted mb-2">Already joined Askira.ai?</p>
+                  <div className="d-flex flex-column gap-2 align-items-center">
+                    <Link to="/login" className="btn btn-outline-primary rounded-pill px-4 w-100 maxw-300">
+                      <i className="fas fa-sign-in-alt me-2"></i>Log in to your account
+                    </Link>
+                    <Link to="/forgot-password" className="small text-muted text-decoration-none">
+                      <i className="fas fa-key me-1"></i>Forgot your password?
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+  
+  &:hover {
+    box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.05);
+  }
+`;
+
+const StyledInput = styled.input`
+  &:focus {
+    border-color: #4e73df;
+    box-shadow: 0 0 0 0.2rem rgba(78, 115, 223, 0.25);
+  }
+`;
+
+const PrimaryButton = styled.button`
+  background: linear-gradient(45deg, #4e73df, #224abe);
+  border: none;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: 4px;
+  width: 100%;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(78, 115, 223, 0.3);
+  }
+  
+  &:active {
+    transform: translateY(0);
+  }
+  
+  &:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+`;
+
+const OutlineButton = styled(Link)`
+  display: block;
+  text-align: center;
+  color: #4e73df;
+  border: 1px solid #4e73df;
+  transition: all 0.3s ease;
+  padding: 0.75rem 1.5rem;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 500;
+  margin-top: 1rem;
+  
+  &:hover {
+    background-color: #4e73df;
+    color: white;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(78, 115, 223, 0.3);
+  }
+`;
+
+const GoogleSignInButton = styled.div`
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  background: white;
+  color: #3c4043;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  margin-bottom: 1rem;
+  
+  &:hover {
+    background-color: #f8f9fa;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+  
+  &:active {
+    background-color: #f1f3f4;
+  }
+  
+  img {
+    margin-right: 12px;
+    width: 20px;
+    height: 20px;
+  }
+`;
+
+export default Register;

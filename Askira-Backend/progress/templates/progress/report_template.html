@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h1>Study History Report</h1>
+<h2>User: {{ user.username }}</h2>
+
+<h3>Study Sessions:</h3>
+<ul>
+  {% for session in sessions %}
+    <li>{{ session.date }} - {{ session.duration_minutes }} mins - {{ session.notes }}</li>
+  {% endfor %}
+</ul>
+
+<h3>Completed Challenges:</h3>
+<ul>
+  {% for ch in challenges %}
+    <li>{{ ch.challenge.name }} - {{ ch.completed_on }}</li>
+  {% endfor %}
+</ul>
+<h3>Active Challenges</h3>
+{% for ch in active_challenges %}
+  <p><strong>{{ ch.name }}</strong> ({{ ch.completed_days }}/{{ ch.total_days }} days)</p>
+  <p>Status Today: {{ ch.today_status }}<br/>
+     Progress: {{ ch.percent_complete }}%</p>
+  <hr>
+{% empty %}
+  <p>No active challenges.</p>
+{% endfor %}
+</body>
+</html>

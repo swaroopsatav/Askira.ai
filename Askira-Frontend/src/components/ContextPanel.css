@@ -1,0 +1,157 @@
+/* ContextPanel.css - Styling for the context tracking panel */
+
+.context-panel {
+  background-color: #f8f9ff;
+  border-bottom: 1px solid #e0e7ff;
+  transition: all 0.3s ease;
+  margin-bottom: 10px;
+}
+
+.context-panel.collapsed {
+  border-bottom-color: #e0e7ff;
+}
+
+.context-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 15px;
+  cursor: pointer;
+}
+
+.context-panel-header h3 {
+  font-size: 1rem;
+  color: #3498db;
+  margin: 0;
+  font-weight: 500;
+}
+
+.toggle-button {
+  background: none;
+  border: 1px solid #b3e5fc;
+  color: #0277bd;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  padding: 0;
+  transition: all 0.2s ease;
+}
+
+.toggle-button:hover {
+  background-color: #e1f5fe;
+  transform: scale(1.05);
+}
+
+.toggle-button:active {
+  transform: scale(0.95);
+}
+
+.context-panel-content {
+  padding: 0 15px 15px;
+}
+
+.context-description {
+  font-size: 0.85rem;
+  color: #7f8c8d;
+  margin: 0 0 10px 0;
+}
+
+.context-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+  min-height: 30px;
+}
+
+.context-tag {
+  display: flex;
+  align-items: center;
+  background-color: #e1f5fe;
+  color: #0277bd;
+  border-radius: 16px;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  transition: all 0.2s ease;
+}
+
+.context-tag:hover {
+  background-color: #b3e5fc;
+}
+
+.remove-tag {
+  background: none;
+  border: none;
+  color: #0277bd;
+  font-size: 14px;
+  cursor: pointer;
+  margin-left: 5px;
+  padding: 0 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.remove-tag:hover {
+  color: #01579b;
+  transform: scale(1.2);
+}
+
+.no-context {
+  font-size: 0.85rem;
+  color: #95a5a6;
+  font-style: italic;
+  margin: 5px 0;
+}
+
+.add-context {
+  margin-bottom: 8px;
+}
+
+.add-context input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 16px;
+  font-size: 0.85rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.add-context input:focus {
+  border-color: #3498db;
+}
+
+.context-help {
+  font-size: 0.75rem;
+  color: #95a5a6;
+  margin: 0;
+  text-align: center;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .context-panel-header {
+    padding: 8px 12px;
+  }
+  
+  .context-panel-content {
+    padding: 0 12px 12px;
+  }
+  
+  .context-tag {
+    font-size: 0.75rem;
+    padding: 3px 8px;
+  }
+  
+  .add-context input {
+    padding: 6px 10px;
+    font-size: 0.8rem;
+  }
+}

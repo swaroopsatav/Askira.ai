@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>:: Askira ::</title>
+    <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-96x96.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css"  />
+    <link href="css/askira.css" rel="stylesheet">
+  </head>
+    <body class="">
+ <header id="masthead" class="fixed-top">
+ <nav class="navbar navbar-expand-lg bg-body-tertiary pt-0 pb-0 border border-start-0 border-end-0 border-top-0">
+  <div class="container">
+    <a href="#" data-bs-toggle="offcanvas" data-bs-target="#offcanvasMenu" class="nav-btn d-flex d-md-flex d-lg-none" ><img src="img/nav-btn.png"></a>
+    
+	<a class="navbar-brand pt-3 pb-3 m-0" href="#"><img src="img/brand.png"></a>
+	
+	<a href="#" class="d-flex d-md-flex d-lg-none"><img src="img/signin.png"></a>
+    <!--button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button-->
+	<div class="collapse navbar-collapse" id="navbarNavDropdown">
+      <ul class="navbar-nav ms-auto">
+        <!--li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="#">Home</a>
+        </li-->
+        <li class="nav-item">
+          <a class="nav-link" href="#">Try For Free</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Features</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="#">Subscription Plans</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Community</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Support</a>
+        </li>
+      </ul>
+    </div>
+	<a href="#" class="btn btn-gradient d-none d-md-none d-lg-flex">Sign In</a>
+</div>
+</nav>
+ <!-- End -->
+<!-- Offcanvas menu -->
+<div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasMenu">
+  <div class="offcanvas-header">
+    <a class="navbar-brand" href="#"><img src="img/brand.png"></a>
+    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <ul class="nav flex-column">
+              <li class="nav-item">
+          <a class="nav-link" href="#">Try For Free</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Features</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="#">Subscription Plans</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Community</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Support</a>
+        </li>
+    </ul>
+  </div>
+ <div class="offcanvas-footer p-3">
+ <a href="#" class="btn btn-gradient mw-100 w-100">Sign In</a>
+ </div>
+  
+</div>
+<!-- Offcanvas menu end-->
+</header>
+
+<main id="pagemain">
+<section id="subscriptionsections">
+<div class="container pt-5 pb-5">
+<div class="row justify-content-center">
+<div class="col-12 col-md-12 col-lg-9">
+<h5 class="page-titles mb-">Subscription Plans</h5>
+<div class="d-flex justify-content-between align-items-start mb-0 mb-md-5 gap-4 flex-column flex-md-row align-items-md-center"><h1 class="font-45 mb-0">Upgrade Your Plan</h1>
+<div class="d-flex align-items-center gap-2">
+  <label for="billingSwitch" class="form-label mb-0">Monthly</label>
+  
+  <div class="form-check form-switch m-0">
+    <input class="form-check-input" type="checkbox" role="switch" id="billingSwitch">
+  </div>
+
+  <label for="billingSwitch" class="form-label mb-0">Yearly  <span class="savetext">(save 30%)</span></label>
+</div>
+
+</div>
+
+
+
+
+<ul class="plans-main mt-5 pt-0 pt-md-0">
+<li><div class="plan-headers"><svg width="54" height="54" viewBox="0 0 54 54" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M52.4883 1.29202C51.9078 0.715638 51.1797 0.310443 50.3839 0.120967C49.5881 -0.0685079 48.7555 -0.0349292 47.9775 0.218013L3.08402 15.1927C2.25142 15.4566 1.51568 15.9612 0.969717 16.6429C0.423758 17.3247 0.0920729 18.1529 0.0165525 19.023C-0.0589678 19.8931 0.125064 20.7661 0.545406 21.5317C0.965748 22.2973 1.60354 22.9212 2.37824 23.3245L21.0046 32.5303L30.2104 51.218C30.5804 51.9495 31.1466 52.5636 31.8456 52.9917C32.5447 53.4198 33.3491 53.6451 34.1688 53.6422H34.4757C35.3536 53.5775 36.1918 53.2503 36.8813 52.7031C37.5708 52.1558 38.0798 51.4139 38.3421 50.5736L53.5317 5.80285C53.8029 5.02935 53.8488 4.19473 53.6641 3.39614C53.4794 2.59756 53.0716 1.86786 52.4883 1.29202ZM4.98654 19.4274L44.1724 6.3552L22.4161 28.1115L4.98654 19.4274ZM34.3836 48.7938L25.6688 31.3642L47.4252 9.6079L34.3836 48.7938Z" fill=""/>
+</svg><h2 class="mb-0">Basic</h2>
+</div><div class="plan-body">
+<div class="plans-titles text-center">
+  <h3>
+    <span class="monthly-price">Free</span>
+    <span class="yearly-price d-none">Free</span>
+  </h3>
+  <p class="mb-0 price-period">Per Month</p>
+</div>
+
+<ol>
+<li><img src="img/green-icon.png" class="green-icon"><img src="img/white-icon.png" class="white-icon">Lorem ipsum dolor sit amet</li>
+<li><img src="img/green-icon.png" class="green-icon"><img src="img/white-icon.png" class="white-icon">Lorem ipsum dolor sit amet</li>
+<li><img src="img/green-icon.png" class="green-icon"><img src="img/white-icon.png" class="white-icon">Lorem ipsum dolor sit amet</li>
+<li><img src="img/green-icon.png" class="green-icon"><img src="img/white-icon.png" class="white-icon">Lorem ipsum dolor sit amet</li>
+<li><img src="img/green-icon.png" class="green-icon"><img src="img/white-icon.png" class="white-icon">Lorem ipsum dolor sit amet</li>
+<li><img src="img/green-icon.png" class="green-icon"><img src="img/white-icon.png" class="white-icon">Lorem ipsum dolor sit amet</li>
+<li><img src="img/red-icon.png">Lorem ipsum dolor sit amet</li>
+<li><img src="img/red-icon.png">Lorem ipsum dolor sit amet</li>
+</ol>
+
+</div><div class="plan-footer"><a href="#" class="btn btn-gradient mw-100 w-100">Your Current Plan</a></div></li>
+
+
+<li class="active"><div class="plan-headers"><svg width="61" height="61" viewBox="0 0 61 61" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M48.3835 53.3588L42.7423 27.6598L53.7113 16.6907C58.4124 11.9897 59.9794 5.72165 58.4124 2.58763C55.2783 1.02062 49.0103 2.58763 44.3093 7.28866L33.3402 18.2577L7.64124 12.6165C6.07423 12.3031 4.82062 12.9299 4.19381 14.1835L3.25361 15.7505C2.6268 17.3175 2.94021 18.8845 4.19381 19.8247L20.8041 30.7938L14.5361 40.1959H5.13402L2 43.3299L11.4021 49.5979L17.6701 59L20.8041 55.866V46.4639L30.2062 40.1959L41.1753 56.8062C42.1155 58.0598 43.6825 58.3732 45.2495 57.7464L46.8165 57.1196C48.0701 56.1794 48.6969 54.9258 48.3835 53.3588Z" stroke="" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg><h2 class="mb-0">Standard</h2>
+</div><div class="plan-body">
+<div class="plans-titles text-center">
+  <h3>
+    <span class="monthly-price">$15</span>
+    <span class="yearly-price d-none">$30</span>
+  </h3>
+  <p class="mb-0 price-period">Per Month</p>
+</div>
+<ol>
+<li><img src="img/green-icon.png" class="green-icon"><img src="img/white-icon.png" class="white-icon">Lorem ipsum dolor sit amet</li>
+<li><img src="img/green-icon.png" class="green-icon"><img src="img/white-icon.png" class="white-icon">Lorem ipsum dolor sit amet</li>
+<li><img src="img/green-icon.png" class="green-icon"><img src="img/white-icon.png" class="white-icon">Lorem ipsum dolor sit amet</li>
+<li><img src="img/green-icon.png" class="green-icon"><img src="img/white-icon.png" class="white-icon">Lorem ipsum dolor sit amet</li>
+<li><img src="img/green-icon.png" class="green-icon"><img src="img/white-icon.png" class="white-icon">Lorem ipsum dolor sit amet</li>
+<li><img src="img/green-icon.png" class="green-icon"><img src="img/white-icon.png" class="white-icon">Lorem ipsum dolor sit amet</li>
+<li><img src="img/red-icon.png">Lorem ipsum dolor sit amet</li>
+<li><img src="img/red-icon.png">Lorem ipsum dolor sit amet</li>
+</ol>
+
+</div><div class="plan-footer"><a href="#" class="btn btn-gradient mw-100 w-100">Your Current Plan</a></div></li>
+
+
+
+<li><div class="plan-headers"><svg width="84" height="92" viewBox="0 0 84 92" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M26.1845 51.4552L34.8524 60.4361L54.1279 50.7702C56.8363 49.4127 59.1748 47.4183 60.9427 44.9582C62.7106 42.4981 63.8551 39.6456 64.278 36.6458L66.1084 23.6472C66.1483 23.3654 66.1233 23.0783 66.0355 22.8076C65.9478 22.5369 65.7994 22.2897 65.6018 22.085C65.4041 21.8802 65.1624 21.7232 64.895 21.6258C64.6276 21.5285 64.3415 21.4934 64.0585 21.5232L51.0032 22.8916C47.9902 23.2079 45.099 24.2505 42.5777 25.9301C40.0564 27.6097 37.9804 29.876 36.5278 32.5345L26.1845 51.4552ZM26.1845 51.4552L15.1932 49.0535C15.1932 49.0535 19.8401 35.8952 33.0375 38.3361M19.4489 57.9561C14.9584 62.2901 17.0472 68.9475 17.0472 68.9475C17.0472 68.9475 23.6263 71.2709 28.1167 66.937M49.1402 55.0202C51.1116 68.2959 37.7968 72.4733 37.7968 72.4733L35.7863 61.4038" stroke="" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M43.9918 42.9449C42.8423 41.754 42.2131 40.1552 42.2424 38.5003C42.2718 36.8454 42.9573 35.27 44.1482 34.1206C45.3392 32.9711 46.9379 32.3419 48.5928 32.3712C50.2477 32.4006 51.8232 33.0861 52.9726 34.277C54.122 35.468 54.7513 37.0667 54.7219 38.7216C54.6926 40.3765 54.007 41.952 52.8161 43.1014C51.6252 44.2508 50.0264 44.8801 48.3715 44.8507C46.7166 44.8214 45.1412 44.1358 43.9918 42.9449Z" stroke="" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg><h2 class="mb-0">Premium</h2>
+</div><div class="plan-body">
+<div class="plans-titles text-center">
+  <h3>
+    <span class="monthly-price">$35</span>
+    <span class="yearly-price d-none">$70</span>
+  </h3>
+  <p class="mb-0 price-period">Per Month</p>
+</div>
+<ol>
+<li><img src="img/green-icon.png" class="green-icon"><img src="img/white-icon.png" class="white-icon">Lorem ipsum dolor sit amet</li>
+<li><img src="img/green-icon.png" class="green-icon"><img src="img/white-icon.png" class="white-icon">Lorem ipsum dolor sit amet</li>
+<li><img src="img/green-icon.png" class="green-icon"><img src="img/white-icon.png" class="white-icon">Lorem ipsum dolor sit amet</li>
+<li><img src="img/green-icon.png" class="green-icon"><img src="img/white-icon.png" class="white-icon">Lorem ipsum dolor sit amet</li>
+<li><img src="img/green-icon.png" class="green-icon"><img src="img/white-icon.png" class="white-icon">Lorem ipsum dolor sit amet</li>
+<li><img src="img/green-icon.png" class="green-icon"><img src="img/white-icon.png" class="white-icon">Lorem ipsum dolor sit amet</li>
+<li><img src="img/red-icon.png">Lorem ipsum dolor sit amet</li>
+<li><img src="img/red-icon.png">Lorem ipsum dolor sit amet</li>
+</ol>
+</div><div class="plan-footer"><a href="#" class="btn btn-gradient mw-100 w-100">Your Current Plan</a></div></li>
+</ul>
+
+</div>
+</div>
+</div>
+</section>
+
+ </main>
+<!-- Jquery -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<!-- Bootstrap 5 JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script type="text/javascript">
+// dropdown on hover
+document.addEventListener('DOMContentLoaded', function () {
+    const dropdowns = document.querySelectorAll('.nav-item.dropdown');
+
+    dropdowns.forEach(dropdown => {
+      const toggle = dropdown.querySelector('.dropdown-toggle');
+      const menu = dropdown.querySelector('.dropdown-menu');
+
+      function isDesktop() {
+        return window.innerWidth >= 1080;
+      }
+
+      dropdown.addEventListener('mouseenter', function () {
+        if (isDesktop()) {
+          dropdown.classList.add('dropdown-hover');
+        }
+      });
+
+      dropdown.addEventListener('mouseleave', function () {
+        if (isDesktop()) {
+          dropdown.classList.remove('dropdown-hover');
+        }
+      });
+
+      // Reset on resize
+      window.addEventListener('resize', function () {
+        if (!isDesktop()) {
+          dropdown.classList.remove('dropdown-hover');
+        }
+      });
+    });
+  });
+//hide show header
+window.addEventListener('scroll', () => {
+  const header = document.querySelector('#masthead');
+  if (window.scrollY > 150) {
+    header.classList.add('scrolled');
+  } else {
+    header.classList.remove('scrolled');
+  }
+});
+// li add remove active class
+const listItems = document.querySelectorAll('.plans-main li');
+
+  listItems.forEach(item => {
+    item.addEventListener('click', function () {
+      listItems.forEach(li => li.classList.remove('active')); // remove from all
+      this.classList.add('active'); // add to clicked
+    });
+  });
+// pricing plans text change
+  const switchToggle = document.getElementById('billingSwitch');
+
+  switchToggle.addEventListener('change', function () {
+    const isYearly = this.checked;
+
+    document.querySelectorAll('.plans-titles').forEach(plan => {
+      const monthly = plan.querySelector('.monthly-price');
+      const yearly = plan.querySelector('.yearly-price');
+      const period = plan.querySelector('.price-period');
+
+      if (isYearly) {
+        monthly.classList.add('d-none');
+        yearly.classList.remove('d-none');
+        period.textContent = 'Per Year';
+      } else {
+        monthly.classList.remove('d-none');
+        yearly.classList.add('d-none');
+        period.textContent = 'Per Month';
+      }
+    });
+  });
+  
+  
+</script>
+
+</body>
+</html>

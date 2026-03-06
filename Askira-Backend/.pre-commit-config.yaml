@@ -1,0 +1,76 @@
+repos:
+-   repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.5.0
+    hooks:
+    -   id: trailing-whitespace
+    -   id: end-of-file-fixer
+    -   id: check-yaml
+    -   id: check-added-large-files
+    -   id: check-json
+    -   id: check-toml
+    -   id: detect-private-key
+
+-   repo: https://github.com/pycqa/isort
+    rev: 5.13.2
+    hooks:
+    -   id: isort
+        name: isort (python)
+
+-   repo: https://github.com/psf/black
+    rev: 24.3.0
+    hooks:
+    -   id: black
+        language_version: python3.12
+
+-   repo: https://github.com/pycqa/flake8
+    rev: 7.0.0
+    hooks:
+    -   id: flake8
+        additional_dependencies: [flake8-docstrings]
+
+-   repo: https://github.com/pre-commit/mirrors-prettier
+    rev: v3.1.0
+    hooks:
+    -   id: prettier
+        types_or: [javascript, jsx, ts, tsx, json, css, markdown]
+        additional_dependencies:
+        -   prettier@3.2.5
+        exclude: ^Askira/venv/
+
+-   repo: https://github.com/pre-commit/mirrors-eslint
+    rev: v9.0.0
+    hooks:
+    -   id: eslint
+        files: \.(js|jsx)$
+        types: [file]
+        additional_dependencies:
+        -   eslint@9.22.0
+        -   eslint-config-prettier@9.1.0
+        -   eslint-plugin-prettier@5.1.3
+        -   eslint-plugin-react-hooks@5.2.0
+        -   eslint-plugin-react-refresh@0.4.19
+        exclude: ^Askira/venv/
+
+
+-   repo: https://github.com/trufflesecurity/trufflehog
+    rev: v3.76.3
+    hooks:
+      - id: trufflehog
+        name: trufflehog-secrets-scan
+        entry: trufflehog filesystem --fail --no-update --json .
+        language: python
+        types: [file]
+        pass_filenames: false
+        always_run: true
+        verbose: true
+-   repo: https://github.com/Yelp/detect-secrets
+    rev: v1.4.0
+    hooks:
+      - id: detect-secrets-hook
+        name: detect-secrets-scan
+        entry: detect-secrets-hook --baseline .secrets.baseline
+        language: python
+        types: [file]
+        pass_filenames: false
+        always_run: true
+        verbose: true
